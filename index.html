@@ -109,21 +109,44 @@ h2.v{font-size:clamp(28px,5vw,44px)}
 .dh{display:inline-block;padding:4px 10px;border-radius:8px;color:#fff}
 .dh.e{background:light-dark(#1f7a4a,#2f9e63)}
 .dh.t{background:light-dark(#2453b3,#4a78d6)}
-.cal .blks{display:grid;gap:4px;margin-top:4px}
-.cal .blk{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:8px;font-size:13px;font-weight:600;color:#fff}
-.cal .blk b{font-size:15px;font-weight:800}
-.cal .blk.e{background:light-dark(#1f7a4a,#2f9e63)}
-.cal .blk.t{background:light-dark(#2453b3,#4a78d6)}
+.cal .c2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.cal .ce,.cal .ct,.agenda .ce,.agenda .ct{display:grid;gap:2px;align-content:start}
+.ch{display:block;padding:3px 7px;border-radius:7px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.ch.e{background:light-dark(#1f7a4a,#2f9e63)}
+.ch.t{background:light-dark(#2453b3,#4a78d6)}
+.ul{font-size:12.5px;line-height:1.3;padding-left:2px}
+.ul b{font-weight:800}
+.ce .ul{color:light-dark(#145c36,#8fe0b3)}
+.ct .ul{color:light-dark(#1b419a,#b3c8ff)}
+.agenda{display:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--sh)}
+.agenda .ar{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.agenda .ar:last-child{border-bottom:0}
+.agenda .ar.sel{outline:3px solid var(--pri);outline-offset:-3px;background:var(--pri-soft)}
+.agenda .ar.hol{background:repeating-linear-gradient(135deg,light-dark(#fff8e6,#2a220e) 0 8px,light-dark(#fff1cc,#33290f) 8px 16px)}
+.agenda .ad{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;background:var(--soft);padding:4px 0}
+.agenda .ad b{font-size:20px;line-height:1}
+.agenda .ad span{font-size:12px;color:var(--mut)}
+.agenda .ar.today .ad{background:var(--pri);color:var(--pri-ink)}
+.agenda .ar.today .ad span{color:var(--pri-ink)}
+.agenda .c2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agenda .ul{font-size:14px}
+.agenda .atag{float:right}
+.agenda .sh{display:none}
+.agenda .ar.empty{padding:5px 12px;align-items:center}
+.agenda .ar.empty .ad{flex-direction:row;gap:6px;padding:2px 0;background:none}
+.agenda .ar.empty .ad b{font-size:15px}
+.agenda .ar.empty.today .ad{background:var(--pri)}
+@media(max-width:600px){.cal{display:none}.agenda{display:block}}
 .cal .d.today .n{background:var(--pri);color:var(--pri-ink);border-radius:8px;padding:2px 7px}
 .cal .d.we.today .n{padding:1px 4px}
 .cal .ne{font-size:11px;color:var(--mut);font-style:italic}
 .t.bad{background:var(--red);color:#fff}.t.need{background:var(--amb);color:var(--amb-i)}.t.ok{background:var(--ok);color:var(--ok-i)}
 .cal .blank{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-@media(max-width:600px){.cal{grid-template-columns:repeat(5,minmax(0,1fr)) 26px 26px}.cal .d.we,.cal .wd.we{padding:3px 0}.cal .d.we .n{font-size:12px}.cal .wd{padding:4px 2px;font-size:11px}.cal .d{min-height:70px;padding:3px}.cal .d .n{font-size:16px}.cal .t{font-size:10px;min-width:16px;height:16px;padding:0 2px}.cal .ppl{font-size:10px;flex-direction:column;gap:1px}.cal .blk{font-size:10px;padding:2px 4px;gap:2px;border-radius:6px}.cal .blk b{font-size:12px}.cal .hl{font-size:9px}.cal .fu{display:none}.cal .sh{display:inline}}
+@media(max-width:600px){.cal{grid-template-columns:repeat(5,minmax(0,1fr)) 26px 26px}.cal .d.we,.cal .wd.we{padding:3px 0}.cal .d.we .n{font-size:12px}.cal .wd{padding:4px 2px;font-size:11px}.cal .d{min-height:70px;padding:3px}.cal .d .n{font-size:16px}.cal .t{font-size:10px;min-width:16px;height:16px;padding:0 2px}.cal .ppl{font-size:10px;flex-direction:column;gap:1px}.cal .hl{font-size:9px}.cal .fu{display:none}.cal .sh{display:inline}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;font-size:14px;color:var(--mut)}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px}
-.legend .lg{font-size:12px;padding:1px 8px;border-radius:999px;font-weight:600}
+.legend .lg{font-size:12px;padding:1px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
 .legend .lg-e{background:light-dark(#1f7a4a,#2f9e63);color:#fff}
 .legend .lg-t{background:light-dark(#2453b3,#4a78d6);color:#fff}
 #detail{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh)}
@@ -138,15 +161,16 @@ h2.v{font-size:clamp(28px,5vw,44px)}
     <div class="mnav"><h2 class="mt"></h2><button class="prev" aria-label="Önceki ay">◀</button><button class="next" aria-label="Sonraki ay">▶</button></div>
   </div>
   <div class="cal" id="cal"></div>
+  <div class="agenda" id="agenda"></div>
   <div class="legend">
-    <span><b class="lg lg-e">Eczacı 2</b> O gün izinli eczacı sayısı</span>
-    <span><b class="lg lg-t">Tekniker 1</b> O gün izinli tekniker sayısı</span>
+    <span><b class="lg lg-e">Eczacı 2</b> Solda: izinli eczacılar, altında birimleri (ör. Order 1)</span>
+    <span><b class="lg lg-t">Tekniker 1</b> Sağda: izinli teknikerler, altında birimleri</span>
     <span><i style="background:repeating-linear-gradient(135deg,#fff8e6 0 4px,#ffe7a8 4px 8px);border:1px solid #e8c87a"></i>Resmî tatil</span>
     <span><i style="background:var(--soft);border:1px solid var(--line)"></i>Hafta sonu (izin günü sayılmaz)</span>
     <span><i style="background:var(--pri)"></i>Bugün</span>
     <span class="adm"><i style="background:var(--red)"></i>! Kural aşılmış</span><span class="adm"><i style="background:var(--amb)"></i>Uyarı</span>
   </div>
-  <p class="sub" style="margin:4px 0 0">Hangi birimden kaç kişinin izinli olduğunu görmek için güne tıklayın.</p>
+  
   <div id="detail"></div>
 </section>
 
@@ -417,25 +441,28 @@ const mkey=()=>cur.getFullYear()+'-'+pad(cur.getMonth()+1);
 const isHolPub=s=>{const H=(isAdmin&&leavesLoaded)?C.holidays:((AV&&AV.holidays)||[]);return H.includes(s)};
 const lvl=t=>t>=5?3:t>=3?2:t>=1?1:0;
 const LVL=['','Az','Orta','Yoğun'];
+const unitList=L=>L.map(([u,n])=>`<span class="ul"><span class="fu">${esc(UNITS[u])}</span><span class="sh">${esc(SHORT[u]||u)}</span> <b>${n}</b></span>`).join('');
+function twoCols(E,T){const se=E.reduce((a,x)=>a+x[1],0),st=T.reduce((a,x)=>a+x[1],0);if(!se&&!st)return'';
+  return`<div class="c2"><div class="ce">${se?`<span class="ch e">Eczacı ${se}</span>${unitList(E)}`:''}</div><div class="ct">${st?`<span class="ch t">Tekniker ${st}</span>${unitList(T)}`:''}</div></div>`}
+let AG=[];
 function dayCell(s,d,E,T,tag,extra){
   const wk=pd(s).getDay(),we=wk===0||wk===6,hol=!we&&isHolPub(s),today=s===todayS?' today':'';
   if(we)return`<div class="d we off${today} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}, hafta sonu"><span class="n">${d}</span></div>`;
   const se=E.reduce((a,x)=>a+x[1],0),st=T.reduce((a,x)=>a+x[1],0);
-  const blk=(c,full,short,n)=>`<span class="blk ${c}"><span class="fu">${full}</span><span class="sh">${short}</span><b>${n}</b></span>`;
-  const ppl=(se||st)?`<div class="blks">${se?blk('e','Eczacı','Ecz',se):''}${st?blk('t','Tekniker','Tek',st):''}</div>`:'';
-  return`<div class="d${hol?' hol':''}${today} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}${se?', '+se+' eczacı izinli':''}${st?', '+st+' tekniker izinli':''}${hol?', resmî tatil':''}"><div class="hd"><span class="n">${d}</span>${tag||''}</div>${hol?'<span class="hl">Resmî tatil</span>':''}${ppl}${extra||''}</div>`;
+  AG.push(`<div class="ar${hol?' hol':''}${(se||st||tag||extra)?'':' empty'}${today} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button"><div class="ad"><b>${d}</b><span>${['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][wk]}</span></div><div class="ab">${tag?`<div class="atag">${tag}</div>`:''}${hol?'<span class="hl">Resmî tatil</span>':''}${(se||st)?twoCols(E,T):'<span class="sub">İzinli yok</span>'}${extra||''}</div></div>`);
+  return`<div class="d${hol?' hol':''}${today} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}${se?', '+se+' eczacı izinli':''}${st?', '+st+' tekniker izinli':''}${hol?', resmî tatil':''}"><div class="hd"><span class="n">${d}</span>${tag||''}</div>${hol?'<span class="hl">Resmî tatil</span>':''}${twoCols(E,T)}${extra||''}</div>`;
 }
 function renderCalPub(){document.querySelectorAll('.legend .adm').forEach(x=>x.hidden=true);
   const y=cur.getFullYear(),m=cur.getMonth();document.querySelectorAll('.mt').forEach(e=>e.textContent=MON[m]+' '+y);
   const D=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,CN=(AV&&AV.counts)||{};
   const ord=o=>[...EU,...TU].filter(u=>o&&o[u]).map(u=>[u,o[u]]);
   const cu=o=>ord(o).map(([u,n])=>`<span><span class="fu">${esc(UNITS[u])} ${n}</span><span class="sh">${esc(SHORT[u]||u)} ${n}</span></span>`).join('');
-  let h=['Pzt','Sal','Çar','Per','Cum'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="wd we">Ct</div><div class="wd we">Pz</div>'+'<div class="blank"></div>'.repeat(lead);
+  AG=[];let h=['Pzt','Sal','Çar','Per','Cum'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="wd we">Ct</div><div class="wd we">Pz</div>'+'<div class="blank"></div>'.repeat(lead);
   for(let d=1;d<=D;d++){const s=mkey()+'-'+pad(d),c=CN[s]||{},ne=ord(c.e),nt=ord(c.t),tot=[...ne,...nt].reduce((a,x)=>a+x[1],0),wk=pd(s).getDay(),we=wk===0||wk===6;
     h+=dayCell(s,d,ne,nt,'','')}
-  $('cal').innerHTML=h;
+  $('cal').innerHTML=h;$('agenda').innerHTML=AG.join('');
   if(!sel||sel.slice(0,7)!==mkey())sel=todayS.slice(0,7)===mkey()?todayS:mkey()+'-01';
-  document.querySelectorAll('.cal .d').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
+  document.querySelectorAll('.cal .d,.agenda .ar').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
   const c=CN[sel]||{},le=ord(c.e),lt=ord(c.t),se=le.reduce((a,x)=>a+x[1],0),st=lt.reduce((a,x)=>a+x[1],0);
   const inRange=AV&&sel>=AV.from&&sel<=AV.to;
   if(isWE(sel)){$('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3><p class="sub">Hafta sonu: izin günü sayılmaz.</p>`;return}
@@ -444,7 +471,7 @@ function renderCalPub(){document.querySelectorAll('.legend .adm').forEach(x=>x.h
 function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.querySelectorAll('.legend .adm').forEach(x=>x.hidden=false);
   const y=cur.getFullYear(),m=cur.getMonth();document.querySelectorAll('.mt').forEach(e=>e.textContent=MON[m]+' '+y);
   const D=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,Y=yearData(y);
-  let h=['Pzt','Sal','Çar','Per','Cum'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="wd we">Ct</div><div class="wd we">Pz</div>'+'<div class="blank"></div>'.repeat(lead);
+  AG=[];let h=['Pzt','Sal','Çar','Per','Cum'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="wd we">Ct</div><div class="wd we">Pz</div>'+'<div class="blank"></div>'.repeat(lead);
   for(let d=1;d<=D;d++){
     const s=mkey()+'-'+pad(d),r=Y.days[s];let tag='';
     if(r.hard.length)tag=`<span class="t bad" title="${esc(r.hard.join('; '))}">!</span>`;
@@ -452,14 +479,14 @@ function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.
     const ne=r.pcOff.length?`<span class="ne">Nöbet ertesi: ${r.pcOff.length}</span>`:'';
     h+=dayCell(s,d,uc(r.eOff),uc(r.tOff),tag,ne);
   }
-  $('cal').innerHTML=h;
+  $('cal').innerHTML=h;$('agenda').innerHTML=AG.join('');
   if(!sel||sel.slice(0,7)!==mkey())sel=todayS.slice(0,7)===mkey()?todayS:mkey()+'-01';
   renderDetail();
 }
 const li=a=>a.length?`<ul>${a.join('')}</ul>`:'<p class="sub" style="margin:0">Yok</p>';
 function renderDetail(){
   const r=dayInfo(sel);if(!r){$('detail').innerHTML='';return}
-  document.querySelectorAll('.cal .d').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
+  document.querySelectorAll('.cal .d,.agenda .ar').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
   let h=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>`;
   if(isWE(sel)){$('detail').innerHTML=h+'<p class="sub">Hafta sonu: izin günü sayılmaz.</p>';return}
   if(r.hard.length)h+=`<div class="box bad"><b>Sorun</b><ul>${r.hard.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
@@ -545,6 +572,7 @@ const say=(id,ok,t)=>$(id).innerHTML=`<div class="box ${ok?'ok':'bad'}">${esc(t)
 /* ---------- Olaylar ---------- */
 document.addEventListener('click',async e=>{if(!e.target.classList||!e.target.classList.contains('cpy'))return;try{await navigator.clipboard.writeText('https://ekipportal.saglik.gov.tr');e.target.textContent='Kopyalandı'}catch(x){e.target.textContent='Kopyalanamadı'}});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){sel=b.dataset.s;isAdmin&&leavesLoaded?renderDetail():renderCalPub()}});
+$('agenda').addEventListener('click',e=>{const b=e.target.closest('.ar');if(b){sel=b.dataset.s;isAdmin&&leavesLoaded?renderDetail():renderCalPub();$('detail').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('cal').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('d')){e.preventDefault();sel=e.target.dataset.s;isAdmin&&leavesLoaded?renderDetail():renderCalPub()}});
 const go=n=>{cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);sel=null;renderCal()};
 document.querySelectorAll('.prev').forEach(b=>b.onclick=()=>go(-1));
