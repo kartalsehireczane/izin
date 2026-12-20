@@ -104,32 +104,28 @@ h2.v{font-size:clamp(28px,5vw,44px)}
 .cal .ppl>div:first-child{flex:3 1 0}.cal .ppl .r{text-align:right;color:var(--tek);margin-left:auto;flex:2 1 0}
 .cal .ppl span{overflow-wrap:break-word}
 .cal .sh{display:none}
-.cal .d.l1{background:light-dark(#eefaf2,#10261a)}
-.cal .d.l2{background:light-dark(#fff5e0,#2e230c)}
-.cal .d.l3{background:light-dark(#fdeaec,#331217)}
 .cal .d.hol{background:repeating-linear-gradient(135deg,light-dark(#fff8e6,#2a220e) 0 8px,light-dark(#fff1cc,#33290f) 8px 16px)}
 .cal .hl{font-size:11px;font-weight:700;color:light-dark(#8a5a00,#f3c46a)}
-.cal .tot{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-left:auto}
-.cal .tot.l1{background:light-dark(#2e8b57,#4fbf7f);color:#fff}
-.cal .tot.l2{background:light-dark(#d98a00,#f0b13c);color:light-dark(#fff,#2a1d00)}
-.cal .tot.l3{background:light-dark(#c8243b,#ff7a8a);color:light-dark(#fff,#2a0008)}
-.cal .chip{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:500;margin:1px 0;max-width:100%}
-.cal .chip b{font-weight:800}
-.cal .chip.e{background:light-dark(#d9efed,#123a3e);color:light-dark(#0a565d,#9fe1e6)}
-.cal .chip.t{background:light-dark(#dfe7fb,#182a52);color:light-dark(#1b44a0,#b3c8ff)}
-.cal .ppl .r{color:inherit}
+.dh{display:inline-block;padding:4px 10px;border-radius:8px;color:#fff}
+.dh.e{background:light-dark(#1f7a4a,#2f9e63)}
+.dh.t{background:light-dark(#2453b3,#4a78d6)}
+.cal .blks{display:grid;gap:4px;margin-top:4px}
+.cal .blk{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:8px;font-size:13px;font-weight:600;color:#fff}
+.cal .blk b{font-size:15px;font-weight:800}
+.cal .blk.e{background:light-dark(#1f7a4a,#2f9e63)}
+.cal .blk.t{background:light-dark(#2453b3,#4a78d6)}
 .cal .d.today .n{background:var(--pri);color:var(--pri-ink);border-radius:8px;padding:2px 7px}
 .cal .d.we.today .n{padding:1px 4px}
 .cal .ne{font-size:11px;color:var(--mut);font-style:italic}
 .t.bad{background:var(--red);color:#fff}.t.need{background:var(--amb);color:var(--amb-i)}.t.ok{background:var(--ok);color:var(--ok-i)}
 .cal .blank{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-@media(max-width:600px){.cal{grid-template-columns:repeat(5,minmax(0,1fr)) 26px 26px}.cal .d.we,.cal .wd.we{padding:3px 0}.cal .d.we .n{font-size:12px}.cal .wd{padding:4px 2px;font-size:11px}.cal .d{min-height:70px;padding:3px}.cal .d .n{font-size:16px}.cal .t{font-size:10px;min-width:16px;height:16px;padding:0 2px}.cal .ppl{font-size:10px;flex-direction:column;gap:1px}.cal .chip{font-size:10px;padding:0 4px}.cal .tot{font-size:10px;padding:1px 5px}.cal .hl{font-size:9px}.cal .fu{display:none}.cal .sh{display:inline}}
+@media(max-width:600px){.cal{grid-template-columns:repeat(5,minmax(0,1fr)) 26px 26px}.cal .d.we,.cal .wd.we{padding:3px 0}.cal .d.we .n{font-size:12px}.cal .wd{padding:4px 2px;font-size:11px}.cal .d{min-height:70px;padding:3px}.cal .d .n{font-size:16px}.cal .t{font-size:10px;min-width:16px;height:16px;padding:0 2px}.cal .ppl{font-size:10px;flex-direction:column;gap:1px}.cal .blk{font-size:10px;padding:2px 4px;gap:2px;border-radius:6px}.cal .blk b{font-size:12px}.cal .hl{font-size:9px}.cal .fu{display:none}.cal .sh{display:inline}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;font-size:14px;color:var(--mut)}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px}
 .legend .lg{font-size:12px;padding:1px 8px;border-radius:999px;font-weight:600}
-.legend .chip-e{background:light-dark(#d9efed,#123a3e);color:light-dark(#0a565d,#9fe1e6)}
-.legend .chip-t{background:light-dark(#dfe7fb,#182a52);color:light-dark(#1b44a0,#b3c8ff)}
+.legend .lg-e{background:light-dark(#1f7a4a,#2f9e63);color:#fff}
+.legend .lg-t{background:light-dark(#2453b3,#4a78d6);color:#fff}
 #detail{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh)}
 #detail h3{font-size:28px;margin-bottom:8px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px}
@@ -143,16 +139,14 @@ h2.v{font-size:clamp(28px,5vw,44px)}
   </div>
   <div class="cal" id="cal"></div>
   <div class="legend">
-    <span><b class="lg chip-e">Order 2</b> İzinli eczacı (birim ve kişi sayısı)</span>
-    <span><b class="lg chip-t">Alan 1</b> İzinli tekniker</span>
-    <span><i style="background:#2e8b57"></i>1–2 kişi (az)</span>
-    <span><i style="background:#d98a00"></i>3–4 kişi (orta)</span>
-    <span><i style="background:#c8243b"></i>5+ kişi (yoğun)</span>
+    <span><b class="lg lg-e">Eczacı 2</b> O gün izinli eczacı sayısı</span>
+    <span><b class="lg lg-t">Tekniker 1</b> O gün izinli tekniker sayısı</span>
     <span><i style="background:repeating-linear-gradient(135deg,#fff8e6 0 4px,#ffe7a8 4px 8px);border:1px solid #e8c87a"></i>Resmî tatil</span>
     <span><i style="background:var(--soft);border:1px solid var(--line)"></i>Hafta sonu (izin günü sayılmaz)</span>
     <span><i style="background:var(--pri)"></i>Bugün</span>
     <span class="adm"><i style="background:var(--red)"></i>! Kural aşılmış</span><span class="adm"><i style="background:var(--amb)"></i>Uyarı</span>
   </div>
+  <p class="sub" style="margin:4px 0 0">Hangi birimden kaç kişinin izinli olduğunu görmek için güne tıklayın.</p>
   <div id="detail"></div>
 </section>
 
@@ -426,11 +420,10 @@ const LVL=['','Az','Orta','Yoğun'];
 function dayCell(s,d,E,T,tag,extra){
   const wk=pd(s).getDay(),we=wk===0||wk===6,hol=!we&&isHolPub(s),today=s===todayS?' today':'';
   if(we)return`<div class="d we off${today} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}, hafta sonu"><span class="n">${d}</span></div>`;
-  const tot=[...E,...T].reduce((a,x)=>a+x[1],0),L=lvl(tot);
-  const chip=(c,[u,n])=>`<span class="chip ${c}"><span class="fu">${esc(UNITS[u])}</span><span class="sh">${esc(SHORT[u]||u)}</span> <b>${n}</b></span>`;
-  const ppl=tot?`<div class="ppl">${E.length?`<div>${E.map(x=>chip('e',x)).join('')}</div>`:''}${T.length?`<div class="r">${T.map(x=>chip('t',x)).join('')}</div>`:''}</div>`:'';
-  const badge=tot?`<span class="tot l${L}" title="${tot} kişi izinli (${LVL[L]})">${tot}<span class="fu"> izinli</span></span>`:'';
-  return`<div class="d${hol?' hol':''}${L?' l'+L:''}${today} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}${tot?', '+tot+' kişi izinli':''}${hol?', resmî tatil':''}"><div class="hd"><span class="n">${d}</span>${badge}${tag||''}</div>${hol?'<span class="hl">Resmî tatil</span>':''}${ppl}${extra||''}</div>`;
+  const se=E.reduce((a,x)=>a+x[1],0),st=T.reduce((a,x)=>a+x[1],0);
+  const blk=(c,full,short,n)=>`<span class="blk ${c}"><span class="fu">${full}</span><span class="sh">${short}</span><b>${n}</b></span>`;
+  const ppl=(se||st)?`<div class="blks">${se?blk('e','Eczacı','Ecz',se):''}${st?blk('t','Tekniker','Tek',st):''}</div>`:'';
+  return`<div class="d${hol?' hol':''}${today} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}${se?', '+se+' eczacı izinli':''}${st?', '+st+' tekniker izinli':''}${hol?', resmî tatil':''}"><div class="hd"><span class="n">${d}</span>${tag||''}</div>${hol?'<span class="hl">Resmî tatil</span>':''}${ppl}${extra||''}</div>`;
 }
 function renderCalPub(){document.querySelectorAll('.legend .adm').forEach(x=>x.hidden=true);
   const y=cur.getFullYear(),m=cur.getMonth();document.querySelectorAll('.mt').forEach(e=>e.textContent=MON[m]+' '+y);
@@ -446,7 +439,7 @@ function renderCalPub(){document.querySelectorAll('.legend .adm').forEach(x=>x.h
   const c=CN[sel]||{},le=ord(c.e),lt=ord(c.t),se=le.reduce((a,x)=>a+x[1],0),st=lt.reduce((a,x)=>a+x[1],0);
   const inRange=AV&&sel>=AV.from&&sel<=AV.to;
   if(isWE(sel)){$('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3><p class="sub">Hafta sonu: izin günü sayılmaz.</p>`;return}
-  $('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>${inRange?'':'<p class="sub">Bu tarih için henüz bilgi yok.</p>'}<div class="grid2"><div><h4>İzinli eczacılar (${se})</h4>${li(le.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div><div><h4 style="color:var(--tek)">İzinli teknikerler (${st})</h4>${li(lt.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div></div>`;
+  $('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>${inRange?'':'<p class="sub">Bu tarih için henüz bilgi yok.</p>'}<div class="grid2"><div><h4 class="dh e">İzinli eczacılar (${se})</h4>${li(le.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div><div><h4 class="dh t">İzinli teknikerler (${st})</h4>${li(lt.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div></div>`;
 }
 function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.querySelectorAll('.legend .adm').forEach(x=>x.hidden=false);
   const y=cur.getFullYear(),m=cur.getMonth();document.querySelectorAll('.mt').forEach(e=>e.textContent=MON[m]+' '+y);
@@ -472,8 +465,8 @@ function renderDetail(){
   if(r.hard.length)h+=`<div class="box bad"><b>Sorun</b><ul>${r.hard.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(r.warn.length)h+=`<div class="box warn"><b>Uyarı</b><ul>${r.warn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   h+='<div class="grid2">';
-  h+=`<div><h4>İzinli eczacılar (${r.eOff.length})</h4>${li(uc(r.eOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div>`;
-  h+=`<div><h4 style="color:var(--tek)">İzinli teknikerler (${r.tOff.length})</h4>${li(uc(r.tOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div>`;
+  h+=`<div><h4 class="dh e">İzinli eczacılar (${r.eOff.length})</h4>${li(uc(r.eOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div>`;
+  h+=`<div><h4 class="dh t">İzinli teknikerler (${r.tOff.length})</h4>${li(uc(r.tOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div>`;
   if(r.pcOff.length)h+=`<div><h4>Nöbet ertesi (${r.pcOff.length})</h4>${li(uc(r.pcOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}<p class="sub">Önceki gün 24 saat nöbet tuttukları için bugün yok sayılır.</p></div>`;
   if(r.info.length)h+=`<div><h4>Not</h4>${r.info.map(x=>`<p class="sub">${esc(x)}</p>`).join('')}</div>`;
   if(!r.work)h+=`<div><h4>Mesai dışı gün</h4><p class="sub">Hafta sonu veya resmi tatil.</p></div>`;
