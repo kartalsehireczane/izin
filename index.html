@@ -197,7 +197,7 @@ td input,td select{min-height:36px;padding:4px 8px}
     <div id="ares"></div>
     <div class="row"><label>Göster<select id="lf"><option value="up">Bugün ve sonrası</option><option value="all">Tümü</option></select></label><button id="copyn" type="button">Nöbet programı için listeyi kopyala</button></div>
     <div id="copymsg" class="sub"></div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Ad soyad</th><th>Birim</th><th>Tarih</th><th>Gün</th><th>Not</th><th>Bir günü sil</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Ad soyad</th><th>Birim</th><th>Tarih</th><th>İş günü</th><th>Not</th><th>Bir günü sil</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
   </div>
 
   <div id="s-yer" hidden>
@@ -280,6 +280,8 @@ function mergeConfig(v){
 
 /* ---------- Kural motoru ---------- */
 function isWork(s){const w=pd(s).getDay();return w>=1&&w<=5&&!C.holidays.includes(s)}
+const isWE=s=>{const w=pd(s).getDay();return w===0||w===6};
+const wdCount=(a,b)=>{let n=0;for(let s=a;s<=b;s=addD(s,1))if(!isWE(s))n++;return n};
 let NB={};
 function postCall(s){const d=NB[addD(s,-1)],o=new Set();if(d){if(d.E24)o.add(d.E24);if(d.T24)o.add(d.T24)}return o}
 function offOn(list,s){const o=new Set();for(const l of list)if(l.start<=s&&s<=l.end)o.add(l.pid);return o}
@@ -293,9 +295,9 @@ function evalDay(s,list,cnt,per){
   cnt=cnt||{};per=per||tpnPeriods(list);
   const off=offOn(list,s),pc=postCall(s),offAll=new Set([...off,...pc]);const offP=R.filter(p=>off.has(p.id)).sort(byDn);
   const r={s,work:isWork(s),eOff:offP.filter(isE),tOff:offP.filter(p=>!isE(p)),pcOff:R.filter(p=>pc.has(p.id)&&!off.has(p.id)),hard:[],warn:[],info:[],sup:[],present:null,need:0};
-  if(r.tOff.length>C.pMax)r.hard.push(`Tekniker izin sınırı dolu: aynı gün ${r.tOff.length} kişi izinli`);
+  if(!isWE(s)&&r.tOff.length>C.pMax)r.hard.push(`Tekniker izin sınırı dolu: aynı gün ${r.tOff.length} kişi izinli`);
   const bk=C.tpnBackup,tpOff=R.some(p=>p.unit==='TPN'&&off.has(p.id));
-  if(bk&&off.has(bk)&&tpOff)r.warn.push(`TPN eczacısı ve yedeği aynı gün izinli, TPN boş kalıyor`);
+  if(!isWE(s)&&bk&&off.has(bk)&&tpOff)r.warn.push(`TPN eczacısı ve yedeği aynı gün izinli, TPN boş kalıyor`);
   if(!r.work)return r;
   const moved=bk&&per.some(([a,b])=>a<=s&&s<=b);
   if(moved&&!off.has(bk))r.info.push(`TPN eczacısı uzun izinde: yedeği bugün Order yerine TPN'de`);
@@ -359,7 +361,7 @@ function availCode(u,s){
 function computeAvail(){
   const t=new Date(),from=ds(new Date(t.getFullYear(),t.getMonth(),1)),to=ds(new Date(t.getFullYear(),t.getMonth()+14,0));
   const units=AV_UNITS(),days={},counts={};for(let s=from;s<=to;s=addD(s,1)){days[s]=units.map(u=>availCode(u,s)).join('');
-    const o=offOn(leaves,s),L=R.filter(p=>o.has(p.id)),e=uc(L.filter(isE)),t=uc(L.filter(p=>!isE(p)));if(e.length||t.length)counts[s]={e:Object.fromEntries(e),t:Object.fromEntries(t)}}
+    if(isWE(s))continue;const o=offOn(leaves,s),L=R.filter(p=>o.has(p.id)),e=uc(L.filter(isE)),t=uc(L.filter(p=>!isE(p)));if(e.length||t.length)counts[s]={e:Object.fromEntries(e),t:Object.fromEntries(t)}}
   return{from,to,units,tpnDays:C.tpnDays,days,counts};
 }
 function scheduleAvail(){if(!isAdmin||!leavesLoaded||!db)return;clearTimeout(avTimer);avTimer=setTimeout(async()=>{
@@ -396,13 +398,14 @@ function renderCalPub(){document.querySelectorAll('.legend .adm').forEach(x=>x.h
   let h=['Pzt','Sal','Çar','Per','Cum'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="wd we">Ct</div><div class="wd we">Pz</div>'+'<div class="blank"></div>'.repeat(lead);
   for(let d=1;d<=D;d++){const s=mkey()+'-'+pad(d),c=CN[s]||{},ne=ord(c.e),nt=ord(c.t),tot=[...ne,...nt].reduce((a,x)=>a+x[1],0),wk=pd(s).getDay(),we=wk===0||wk===6;
     const ppl=tot?`<div class="ppl">${ne.length?`<div>${cu(c.e)}</div>`:''}${nt.length?`<div class="r">${cu(c.t)}</div>`:''}</div>`:'';
-    if(we)h+=`<div class="d we off ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}${tot?', '+tot+' izinli':''}"><span class="n">${d}</span>${tot?`<span class="t wc">${tot}</span>`:''}</div>`;
+    if(we)h+=`<div class="d we off ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}, hafta sonu"><span class="n">${d}</span></div>`;
     else h+=`<div class="d ${isWork(s)?'':'off'} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}"><div class="hd"><span class="n">${d}</span></div>${ppl}</div>`}
   $('cal').innerHTML=h;
   if(!sel||sel.slice(0,7)!==mkey())sel=todayS.slice(0,7)===mkey()?todayS:mkey()+'-01';
   document.querySelectorAll('.cal .d').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
   const c=CN[sel]||{},le=ord(c.e),lt=ord(c.t),se=le.reduce((a,x)=>a+x[1],0),st=lt.reduce((a,x)=>a+x[1],0);
   const inRange=AV&&sel>=AV.from&&sel<=AV.to;
+  if(isWE(sel)){$('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3><p class="sub">Hafta sonu: izin günü sayılmaz.</p>`;return}
   $('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>${inRange?'':'<p class="sub">Bu tarih için henüz bilgi yok.</p>'}<div class="grid2"><div><h4>İzinli eczacılar (${se})</h4>${li(le.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div><div><h4 style="color:var(--tek)">İzinli teknikerler (${st})</h4>${li(lt.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div></div>`;
 }
 function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.querySelectorAll('.legend .adm').forEach(x=>x.hidden=false);
@@ -417,7 +420,7 @@ function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.
     const ne=r.pcOff.length?`<span class="ne">Nöbet ertesi ${r.pcOff.length}</span>`:'';
     const ppl=(r.eOff.length||r.tOff.length)?`<div class="ppl">${r.eOff.length?`<div>${cu(r.eOff)}</div>`:''}${r.tOff.length?`<div class="r">${cu(r.tOff)}</div>`:''}</div>`:'';
     const wk=pd(s).getDay(),we=wk===0||wk===6,tot=r.eOff.length+r.tOff.length;
-    if(we)h+=`<div class="d we off ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}${tot?', '+tot+' izinli':''}"><span class="n">${d}</span>${tot?`<span class="t wc" title="${tot} izinli">${tot}</span>`:''}${r.hard.length?'<span class="t bad">!</span>':''}</div>`;
+    if(we)h+=`<div class="d we off ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}, hafta sonu"><span class="n">${d}</span></div>`;
     else h+=`<div class="d ${r.work?'':'off'} ${sel===s?'sel':''}" data-s="${s}" tabindex="0" role="button" aria-label="${fd(s)}"><div class="hd"><span class="n">${d}</span>${tag}</div>${ppl}${ne}</div>`;
   }
   $('cal').innerHTML=h;
@@ -429,6 +432,7 @@ function renderDetail(){
   const r=dayInfo(sel);if(!r){$('detail').innerHTML='';return}
   document.querySelectorAll('.cal .d').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
   let h=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>`;
+  if(isWE(sel)){$('detail').innerHTML=h+'<p class="sub">Hafta sonu: izin günü sayılmaz.</p>';return}
   if(r.hard.length)h+=`<div class="box bad"><b>Sorun</b><ul>${r.hard.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(r.warn.length)h+=`<div class="box warn"><b>Uyarı</b><ul>${r.warn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   h+='<div class="grid2">';
@@ -443,7 +447,7 @@ function renderDetail(){
 /* ---------- Sorgu ---------- */
 function resBox(label,a,b,res){
   const n=dayDiff(a,b)+1;
-  let h=`<div class="box ${res.ok?(res.warn?'warn':'ok'):'bad'}"><b style="font-size:20px">${res.ok?'Uygun':'Uygun değil'}</b> · ${esc(label)}, ${fd(a)} – ${fd(b)} (${n} gün)`;
+  let h=`<div class="box ${res.ok?(res.warn?'warn':'ok'):'bad'}"><b style="font-size:20px">${res.ok?'Uygun':'Uygun değil'}</b> · ${esc(label)}, ${fd(a)} – ${fd(b)} (${wdCount(a,b)} iş günü)`;
   const bad=res.days.filter(d=>d.h.length),w=res.days.filter(d=>d.w.length);
   if(bad.length)h+=`<ul>${bad.map(d=>`<li>${fd(d.s)}: ${esc(d.h.join('; '))}</li>`).join('')}</ul>`;
   if(w.length)h+=`<p style="margin:8px 0 0"><b>Uyarı:</b></p><ul>${w.map(d=>`<li>${fd(d.s)}: ${esc(d.w.join('; '))}</li>`).join('')}</ul>`;
@@ -458,7 +462,7 @@ function resBox(label,a,b,res){
 function renderList(){
   const up=$('lf').value==='up';
   const L=leaves.filter(l=>!up||l.end>=todayS).sort((a,b)=>pName(a.pid).localeCompare(pName(b.pid),'tr')||a.start.localeCompare(b.start));
-  $('ltb').innerHTML=L.length?L.map(l=>`<tr><td>${esc(pName(l.pid))}</td><td>${esc((byId[l.pid]&&UNITS[byId[l.pid].unit])||'')}</td><td>${fd(l.start)}${l.end!==l.start?' – '+fd(l.end):''}</td><td>${dayDiff(l.start,l.end)+1}</td><td>${esc(l.note)}</td><td><div class="daydel"><input type="date" min="${esc(l.start)}" max="${esc(l.end)}" value="${esc(l.start)}" data-dd="${esc(l.id)}" aria-label="Silinecek gün"><button data-dday="${esc(l.id)}">Günü sil</button></div></td><td><button data-del="${esc(l.id)}">İzni iptal et</button></td></tr>`).join(''):'<tr><td colspan="7" class="sub">Kayıt yok.</td></tr>';
+  $('ltb').innerHTML=L.length?L.map(l=>`<tr><td>${esc(pName(l.pid))}</td><td>${esc((byId[l.pid]&&UNITS[byId[l.pid].unit])||'')}</td><td>${fd(l.start)}${l.end!==l.start?' – '+fd(l.end):''}</td><td>${wdCount(l.start,l.end)}</td><td>${esc(l.note)}</td><td><div class="daydel"><input type="date" min="${esc(l.start)}" max="${esc(l.end)}" value="${esc(l.start)}" data-dd="${esc(l.id)}" aria-label="Silinecek gün"><button data-dday="${esc(l.id)}">Günü sil</button></div></td><td><button data-del="${esc(l.id)}">İzni iptal et</button></td></tr>`).join(''):'<tr><td colspan="7" class="sub">Kayıt yok.</td></tr>';
 }
 /* ---------- Ayarlar: çalışma yerleri ---------- */
 let draft=null;
