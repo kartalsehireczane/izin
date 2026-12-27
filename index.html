@@ -253,7 +253,7 @@ td input,td select{min-height:36px;padding:4px 8px}
   <p class="sub">Ünvanınızı, çalıştığınız birimi ve tarihleri seçin. Program biriminizden bir kişinin daha izne çıkıp çıkamayacağına bakar. Uygunsa başvuruyu EKİP portalından yaparsınız; bu sayfa başvuru almaz.</p>
   <div class="qcard">
   <form id="qform" class="row" style="margin:0">
-    <label>Ünvanınız<select id="qt" required><option value="E">Eczacı</option><option value="T">Tekniker</option><option value="S">Tıbbi Sekreter</option></select></label>
+    <label>Ünvanınız<select id="qt" required><option value="E">Eczacı</option><option value="T">Tekniker</option><option value="S">Tıbbi Sekreter</option><option value="H">Hizmetli</option></select></label>
     <label>Çalıştığınız birim<select id="qp" required></select></label>
     <label>Başlangıç<input type="date" id="qs" required></label>
     <label>Bitiş<input type="date" id="qe" required></label>
@@ -636,8 +636,8 @@ $('nbsave').onclick=async()=>{const mk=nbDraft.mk,doc={month:mk,days:nbDraft.day
 function loadNobet(snap){NB={};for(const d of snap.docs){const v=d.data()||{};for(const k in (v.days||{}))NB[k]=v.days[k]}ver++;renderAll();if(typeof scheduleAvail==='function')scheduleAvail();if(view==='ayarlar'&&sub==='nobet'&&!$('nbmsg').textContent.startsWith('Kaydedilmemiş')){nbDraft=null;renderNobet()}}
 function renderSub(){for(const s of ['ntak','kayit','yer','nobet','kural'])$('s-'+s).hidden=s!==sub;document.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===sub));if(sub==='kayit')renderList();if(sub==='yer')renderRoster();if(sub==='kural')renderRules();if(sub==='nobet')renderNobet();if(sub==='ntak')renderNCal();}
 
-const TITLES={E:'Eczacı',T:'Tekniker',S:'Tıbbi Sekreter'};
-function fillQUnits(){const t=$('qt').value,v=$('qp').value,L=(t==='T'?['ALAN','ALAN-KEMO','SERUM']:t==='S'?['ALAN','ALAN-KEMO','SERUM','SEKRETER']:['ORDER','DEPO','HA','FATURA','IHALE','TPN','KEMO']);$('qp').innerHTML=L.map(u=>`<option value="${u}">${esc(UNITS[u])}</option>`).join('');if(L.includes(v))$('qp').value=v}
+const TITLES={E:'Eczacı',T:'Tekniker',S:'Tıbbi Sekreter',H:'Hizmetli'};
+function fillQUnits(){const t=$('qt').value,v=$('qp').value,L=(t==='T'||t==='H'?['ALAN','ALAN-KEMO','SERUM']:t==='S'?['ALAN','ALAN-KEMO','SERUM','SEKRETER']:['ORDER','DEPO','HA','FATURA','IHALE','TPN','KEMO']);$('qp').innerHTML=L.map(u=>`<option value="${u}">${esc(UNITS[u])}</option>`).join('');if(L.includes(v))$('qp').value=v}
 function refreshSelects(){if(!$('qp').options.length)fillQUnits();for(const id of ['ap']){const v=$(id).value;$(id).innerHTML=opts();if(v&&byId[v])$(id).value=v}}
 function renderAll(){refreshSelects();if(view==='takvim')renderCal();if(view==='ayarlar'&&canEdit&&sub==='kayit')renderList();if(view==='ayarlar'&&canEdit&&sub==='ntak')renderNCal()}
 
