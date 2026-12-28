@@ -200,7 +200,7 @@ h2.v{font-size:clamp(28px,5vw,44px)}
     <span><b class="lg lg-e">Eczacı 2</b> Solda: izinli eczacılar, altında birimleri (ör. Order 1)</span>
     <span><b class="lg lg-t">Tekniker 1</b> Sağda: izinli teknikerler, altında birimleri</span>
     <span><i style="background:repeating-linear-gradient(135deg,#d9a06a 0 4px,#cf9358 4px 8px);border:1px solid #bd7236"></i>Resmî tatil</span>
-    <span><i style="background:#8e9db1;border:1px solid var(--line)"></i>Hafta sonu (izin günü sayılmaz)</span>
+    <span><i style="background:#8e9db1;border:1px solid var(--line)"></i>Hafta sonu (izin günü sayılmaz)</span><span><i style="background:#e0a3a3;border:1px solid #a35656"></i>⚠ Kural sınırı aşılan gün (nedeni yazar)</span>
     <span><i style="background:var(--pri)"></i>Bugün</span>
     <span class="adm"><i style="background:var(--red)"></i>! Kural aşılmış</span><span class="adm"><i style="background:var(--amb)"></i>Uyarı</span>
   </div>
@@ -470,14 +470,23 @@ function availCode(u,s){
 function detOf(s){const o=offOn(leaves,s),rp=new Set(leaves.filter(l=>l.type==='rapor'&&l.start<=s&&s<=l.end).map(l=>l.pid)),pc=postCall(s),r={},T=[0,0];
   for(const p of R){const st=o.has(p.id)?(rp.has(p.id)?1:0):pc.has(p.id)?2:-1;if(st<0)continue;const k=p.unit==='ORDER25'?'ORDER':p.unit==='SERUM'?'ALAN':p.unit;(r[k]=r[k]||[0,0,0])[st]++;if(!isE(p)&&st<2)T[st]++}
   if(T[0]||T[1])r._T=T;return r}
+function violOf(s,r){r=r||evalDay(s,leaves);if(!r.hard.length)return[];const dt=detOf(s),out=[];
+  for(const m of r.hard){
+    if(m.startsWith('Tekniker izin'))out.push(`Teknikerlerde ${grp(dt._T)||r.tOff.length+' kişi izinli'} (en fazla ${C.pMax} kişi olabilir)`);
+    else if(m.startsWith("Order'da"))out.push(`Order'da ${grp(dt.ORDER)} (en fazla ${C.orderMax} kişi izinli olabilir)`);
+    else if(m.startsWith('Order tamamlanamıyor'))out.push(`Order ${C.mins.ORDER} kişiye tamamlanamıyor: destek verecek kişi kalmadı`);
+    else{const u=SUPPORT.find(x=>m.startsWith(UNITS[x]+' biriminde'));out.push(u?`${UNITS[u]} biriminde ${grp(dt[u])} (en az ${C.mins[u]} kişi kalmalı)`:m)}}
+  return out}
+const vxHtml=v=>v&&v.length?`<div class="vx">${v.map(x=>`<span>⚠ ${esc(x)}</span>`).join('')}</div>`:'';
+const vxBox=v=>v&&v.length?`<div class="box bad"><b>Kural sınırı aşıldı</b><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
 function computeAvail(){
   const t=new Date(),from=ds(new Date(t.getFullYear(),t.getMonth(),1)),to=ds(new Date(t.getFullYear(),t.getMonth()+14,0));
-  const units=AV_UNITS(),days={},counts={},det={};for(let s=from;s<=to;s=addD(s,1)){days[s]=units.map(u=>availCode(u,s)).join('');
-    if(isWE(s))continue;const o=offOn(leaves,s),L=R.filter(p=>o.has(p.id)),e=uc(L.filter(isE)),t=uc(L.filter(p=>!isE(p)));if(e.length||t.length)counts[s]={e:Object.fromEntries(e),t:Object.fromEntries(t)};const dt=detOf(s);if(Object.keys(dt).length)det[s]=dt}
-  return{from,to,units,tpnDays:C.tpnDays,days,counts,det,holidays:C.holidays};
+  const units=AV_UNITS(),days={},counts={},det={},viol={};for(let s=from;s<=to;s=addD(s,1)){days[s]=units.map(u=>availCode(u,s)).join('');
+    if(isWE(s))continue;const o=offOn(leaves,s),L=R.filter(p=>o.has(p.id)),e=uc(L.filter(isE)),t=uc(L.filter(p=>!isE(p)));if(e.length||t.length)counts[s]={e:Object.fromEntries(e),t:Object.fromEntries(t)};const dt=detOf(s);if(Object.keys(dt).length)det[s]=dt;const v=violOf(s);if(v.length)viol[s]=v}
+  return{from,to,units,tpnDays:C.tpnDays,days,counts,det,viol,holidays:C.holidays};
 }
 function scheduleAvail(){if(!isAdmin||!leavesLoaded||!db)return;clearTimeout(avTimer);avTimer=setTimeout(async()=>{
-  if(!isAdmin||!leavesLoaded||!R.length)return;const n=computeAvail();if(AV&&AV.from===n.from&&AV.to===n.to&&JSON.stringify(AV.units)===JSON.stringify(n.units)&&AV.tpnDays===n.tpnDays&&JSON.stringify(AV.days)===JSON.stringify(n.days)&&JSON.stringify(AV.counts||{})===JSON.stringify(n.counts)&&JSON.stringify(AV.det||{})===JSON.stringify(n.det)&&JSON.stringify(AV.holidays||[])===JSON.stringify(n.holidays))return;
+  if(!isAdmin||!leavesLoaded||!R.length)return;const n=computeAvail();if(AV&&AV.from===n.from&&AV.to===n.to&&JSON.stringify(AV.units)===JSON.stringify(n.units)&&AV.tpnDays===n.tpnDays&&JSON.stringify(AV.days)===JSON.stringify(n.days)&&JSON.stringify(AV.counts||{})===JSON.stringify(n.counts)&&JSON.stringify(AV.det||{})===JSON.stringify(n.det)&&JSON.stringify(AV.viol||{})===JSON.stringify(n.viol)&&JSON.stringify(AV.holidays||[])===JSON.stringify(n.holidays))return;
   n.updated=new Date().toISOString();const r=await put('public/avail',n);if(r!==true)setStatus('Uygunluk tablosu güncellenemedi')},1500)}
 const AVMSG={S:"Order'a destek verecek kişi kalmadı",O:"Order'da yeterli kişi kalmıyor",U:'Biriminizde yeterli kişi kalmıyor',T:'Tekniker izin sınırı dolu',X:'Uygun değil'};
 function checkAvail(u,a,b){
@@ -523,14 +532,14 @@ function renderCalPub(){document.querySelectorAll('.legend .adm').forEach(x=>x.h
   const cu=o=>ord(o).map(([u,n])=>`<span><span class="fu">${esc(UNITS[u])} ${n}</span><span class="sh">${esc(SHORT[u]||u)} ${n}</span></span>`).join('');
   AG=[];let h=['Pzt','Sal','Çar','Per','Cum'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="wd we">Ct</div><div class="wd we">Pz</div>'+'<div class="blank"></div>'.repeat(lead);
   for(let d=1;d<=D;d++){const s=mkey()+'-'+pad(d),c=CN[s]||{},ne=ord(c.e),nt=ord(c.t),tot=[...ne,...nt].reduce((a,x)=>a+x[1],0),wk=pd(s).getDay(),we=wk===0||wk===6;
-    h+=dayCell(s,d,ne,nt,'','')}
+    const vv=(AV&&AV.viol&&AV.viol[s])||[];h+=dayCell(s,d,ne,nt,vv.length?`<span class="t bad" title="${esc(vv.join('; '))}">!</span>`:'',vxHtml(vv))}
   $('cal').innerHTML=h;$('agenda').innerHTML=AG.join('');
   if(!sel||sel.slice(0,7)!==mkey())sel=todayS.slice(0,7)===mkey()?todayS:mkey()+'-01';
   document.querySelectorAll('.cal .d,.agenda .ar').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
   const c=CN[sel]||{},le=ord(c.e),lt=ord(c.t),se=le.reduce((a,x)=>a+x[1],0),st=lt.reduce((a,x)=>a+x[1],0);
   const inRange=AV&&sel>=AV.from&&sel<=AV.to;
   if(isWE(sel)){$('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3><p class="sub">Hafta sonu: izin günü sayılmaz.</p>`;return}
-  $('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>${inRange?'':'<p class="sub">Bu tarih için henüz bilgi yok.</p>'}<div class="grid2"><div><h4 class="dh e">İzinli eczacılar (${se})</h4>${li(le.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div><div><h4 class="dh t">İzinli teknikerler (${st})</h4>${li(lt.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div></div>`;
+  $('detail').innerHTML=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>${inRange?'':'<p class="sub">Bu tarih için henüz bilgi yok.</p>'}${vxBox((AV&&AV.viol&&AV.viol[sel])||[])}<div class="grid2"><div><h4 class="dh e">İzinli eczacılar (${se})</h4>${li(le.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div><div><h4 class="dh t">İzinli teknikerler (${st})</h4>${li(lt.map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div></div>`;
 }
 function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.querySelectorAll('.legend .adm').forEach(x=>x.hidden=false);
   const y=cur.getFullYear(),m=cur.getMonth();document.querySelectorAll('.mt').forEach(e=>e.textContent=MON[m]+' '+y);
@@ -538,10 +547,10 @@ function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.
   AG=[];let h=['Pzt','Sal','Çar','Per','Cum'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="wd we">Ct</div><div class="wd we">Pz</div>'+'<div class="blank"></div>'.repeat(lead);
   for(let d=1;d<=D;d++){
     const s=mkey()+'-'+pad(d),r=Y.days[s];let tag='';
-    if(r.hard.length)tag=`<span class="t bad" title="${esc(r.hard.join('; '))}">!</span>`;
+    const vv=violOf(s,r);if(vv.length)tag=`<span class="t bad" title="${esc(vv.join('; '))}">!</span>`;
     if(!r.hard.length&&r.warn.length)tag+=`<span class="t need" title="${esc(r.warn.join('; '))}"><span class="fu">Uyarı</span><span class="sh">⚠</span></span>`;
     const ne=r.pcOff.length?`<span class="ne">Nöbet ertesi: ${r.pcOff.length}</span>`:'';
-    h+=dayCell(s,d,uc(r.eOff),uc(r.tOff),tag,ne);
+    h+=dayCell(s,d,uc(r.eOff),uc(r.tOff),tag,vxHtml(vv)+ne);
   }
   $('cal').innerHTML=h;$('agenda').innerHTML=AG.join('');
   if(!sel||sel.slice(0,7)!==mkey())sel=todayS.slice(0,7)===mkey()?todayS:mkey()+'-01';
@@ -553,7 +562,7 @@ function renderDetail(){
   document.querySelectorAll('.cal .d,.agenda .ar').forEach(b=>b.classList.toggle('sel',b.dataset.s===sel));
   let h=`<h3>${fd(sel)} · ${WD[pd(sel).getDay()]}</h3>`;
   if(isWE(sel)){$('detail').innerHTML=h+'<p class="sub">Hafta sonu: izin günü sayılmaz.</p>';return}
-  if(r.hard.length)h+=`<div class="box bad"><b>Sorun</b><ul>${r.hard.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  h+=vxBox(violOf(sel,r));
   if(r.warn.length)h+=`<div class="box warn"><b>Uyarı</b><ul>${r.warn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   h+='<div class="grid2">';
   h+=`<div><h4 class="dh e">İzinli eczacılar (${r.eOff.length})</h4>${li(uc(r.eOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div>`;
@@ -1184,6 +1193,8 @@ th{background:#8797ad;font-weight:600;border-bottom:1px solid var(--line)}
 .elogo.armed{animation:none;opacity:1;filter:drop-shadow(0 0 4px #ff3c3c) drop-shadow(0 0 12px rgba(255,40,40,.9))}
 #modal .mbox h2{font-size:22px;line-height:1.25;margin:0 0 10px}
 .dlist{margin:8px 0 0;padding-left:20px}.dlist li{margin:3px 0}.dlist .dno{color:#6a0a0a}.dlist .dok{color:#11461f}.dlist .dwe{color:var(--mut)}
+.vx{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:11px;font-weight:700;color:#7a0a0a;line-height:1.25}.vx span{background:#e0a3a3;border:1px solid #a35656;border-radius:4px;padding:1px 4px}
+@media(max-width:600px){.vx{font-size:13px}}
 .mnav .mt{font-size:clamp(20px,3vw,26px)}
 .banner{background:#e3b98e;color:#3d1d00;border:1px solid #bd7236;border-radius:6px}
 @media(max-width:600px){body{font-size:15px}input,select,textarea{font-size:16px}header{padding:10px 12px 0}nav.main{margin:10px -12px 0;padding:8px 12px 0}nav.main a.tab{padding:8px 12px 7px}.hr{flex-wrap:wrap;justify-content:flex-end}main{padding:14px 12px}}
