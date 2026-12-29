@@ -291,7 +291,7 @@ td input,td select{min-height:36px;padding:4px 8px}
   <div id="setall" hidden>
   <div class="subnav top"><button data-sub="ntak" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="9" cy="15" r="1.3"/><path d="M13 15h4"/></svg><span>İsimli takvim</span></button><button data-sub="kayit" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>İzin / rapor gir</span></button><button data-sub="bas" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5V16"/></svg><span>Başeczacı girişi</span></button><button type="button" id="gout2" class="outb"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Çıkış yap</span></button></div>
   <div id="bnav" class="subnav inner" hidden><button data-sub="yer" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg><span>Çalışma yerleri</span></button><button data-sub="nobet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Nöbet</span></button><button data-sub="kural" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Kurallar</span></button><button data-sub="log" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Kayıt geçmişi</span></button><button type="button" id="block" class="lockb"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Kilitle</span></button></div>
-  <div id="s-bas" hidden><form id="bform" class="lockcard"><div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Başeczacı girişi</h3><p class="sub">Çalışma yerleri, nöbet, kurallar ve kayıt geçmişi bu bölümde. Devam etmek için şifreyi girin.</p><div class="row" style="justify-content:center"><input id="bpw" type="password" inputmode="numeric" autocomplete="off" placeholder="Şifre" aria-label="Başeczacı şifresi" style="width:140px;text-align:center"><button class="pri" type="submit">Giriş</button></div><p id="bmsg" class="sub" role="status"></p></form></div>
+  <div id="s-bas" hidden><form id="bform" class="lockcard"><div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Başeczacı girişi</h3><div class="row" style="justify-content:center"><input id="bpw" type="password" inputmode="numeric" autocomplete="off" placeholder="Şifre" aria-label="Başeczacı şifresi" style="width:140px;text-align:center"><button class="pri" type="submit">Giriş</button></div><p id="bmsg" class="sub" role="status"></p></form></div>
 
   <div id="s-ntak" hidden>
     <div class="nhead"><button type="button" id="nprev" aria-label="Önceki ay">‹</button><h3 id="nmt"></h3><button type="button" id="nnext" aria-label="Sonraki ay">›</button><button type="button" id="ntoday">Bu ay</button></div>
@@ -299,17 +299,17 @@ td input,td select{min-height:36px;padding:4px 8px}
     <div id="ncal" class="ncal"></div>
   </div>
   <div id="s-kayit">
-    <form id="aform" class="row">
-      <label>Kayıt türü<select id="at"><option value="izin">İzin</option><option value="rapor">Rapor</option></select></label>
-      <label>Ad soyad<select id="ap" required></select></label>
+    <form id="aform" class="row aform">
+      <div class="fld"><span class="flbl">Kayıt türü</span><div class="seg" role="radiogroup" aria-label="Kayıt türü"><button type="button" data-at="izin" role="radio" aria-checked="true" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>İzin</button><button type="button" data-at="rapor" role="radio" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Rapor</button></div><input type="hidden" id="at" value="izin"></div>
+      <div class="fld ppf"><span class="flbl">Ad soyad</span><div class="pp" id="pp"><button type="button" id="ppbtn" class="ppbtn" aria-haspopup="listbox" aria-expanded="false"><span class="ppn">Kişi seçin</span><span class="ppu"></span><svg class="ppc" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pplist" id="pplist" hidden><input id="ppq" type="search" placeholder="İsim ara…" autocomplete="off" aria-label="İsim ara"><div id="ppitems" role="listbox"></div></div></div><select id="ap" hidden tabindex="-1" aria-hidden="true"></select></div>
       <label>Başlangıç<input type="date" id="as" required></label>
       <label>Bitiş<input type="date" id="ae" required></label>
-      <label style="flex:1 1 200px">Not<input id="an" maxlength="200"></label>
+      <div class="fld"><span class="flbl">Süre</span><span id="awd" class="wdchip">—</span></div>
+      <label class="notf">Not<input id="an" maxlength="200" placeholder="isteğe bağlı"></label>
       <button class="pri" type="submit">Ekle</button>
     </form>
     <div id="ares"></div>
-    <div class="row"><label>Göster<select id="lf"><option value="up">Bugün ve sonrası</option><option value="all">Tümü</option></select></label><button id="copyn" type="button">Nöbet programı için listeyi kopyala</button></div>
-    <div id="copymsg" class="sub"></div>
+    <div class="row"><label>Göster<select id="lf"><option value="up">Bugün ve sonrası</option><option value="all">Tümü</option></select></label></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Ad soyad</th><th>Birim</th><th>Tür</th><th>Tarih</th><th>İş günü</th><th>Not</th><th>Bir günü sil</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
   </div>
 
@@ -703,7 +703,7 @@ function renderSub(){if(BSUBS.includes(sub)&&!basOK())sub='bas';if(BSUBS.include
 
 const TITLES={E:'Eczacı',T:'Tekniker',S:'Tıbbi Sekreter',H:'Hizmetli'};
 function fillQUnits(){const t=$('qt').value,v=$('qp').value,L=(t==='T'||t==='H'?['ALAN','ALAN-KEMO','SERUM']:t==='S'?['ALAN','ALAN-KEMO','SERUM','SEKRETER']:['ORDER','DEPO','HA','FATURA','IHALE','TPN','KEMO']);$('qp').innerHTML=L.map(u=>`<option value="${u}">${esc(UNITS[u])}</option>`).join('');if(L.includes(v))$('qp').value=v}
-function refreshSelects(){if(!$('qp').options.length)fillQUnits();for(const id of ['ap']){const v=$(id).value;$(id).innerHTML=opts();if(v&&byId[v])$(id).value=v}}
+function refreshSelects(){if(!$('qp').options.length)fillQUnits();for(const id of ['ap']){const v=$(id).value;$(id).innerHTML='<option value=""></option>'+opts();if(v&&byId[v])$(id).value=v}renderPick()}
 function renderAll(){refreshSelects();if(view==='takvim')renderCal();if(view==='ayarlar'&&canEdit&&sub==='kayit')renderList();if(view==='ayarlar'&&canEdit&&sub==='ntak')renderNCal()}
 
 /* ---------- Kayıt işlemleri ---------- */
@@ -773,7 +773,7 @@ $('mclose').onclick=closeNo;
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeNo()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeNo()});
 let pendingAdd=null;
-$('aform').addEventListener('submit',e=>{e.preventDefault();const a=$('as').value,b=$('ae').value,pid=$('ap').value;
+$('aform').addEventListener('submit',e=>{e.preventDefault();const a=$('as').value,b=$('ae').value,pid=$('ap').value;if(!pid){say('ares',false,'Önce kişiyi seçin.');$('ppbtn').focus();return}
   if(!a||!b||b<a){say('ares',false,'Bitiş tarihi başlangıçtan önce olamaz.');return}
   const tp=$('at').value;const l={id:newId(),pid,start:a,end:b,note:$('an').value.trim(),createdAt:new Date().toISOString()};if(tp==='rapor')l.type='rapor';
   const res=checkReq(pid,a,b);
@@ -801,10 +801,7 @@ $('ltb').addEventListener('click',async e=>{
     if(r===true){logEv(l.type==='rapor'?'Rapordan gün çıkardı':'İzinden gün çıkardı',`${pName(l.pid)}: ${fd(s)}`);say('ares',true,`${pName(l.pid)}: ${fd(s)} ${l.type==='rapor'?'rapordan':'izinden'} çıkarıldı.`)}else{t.textContent='Günü sil';t.dataset.sure='';say('ares',false,errMsg(r))}}
 });
 $('lf').onchange=renderList;
-$('copyn').onclick=async()=>{
-  const L=leaves.filter(l=>l.end>=todayS).sort((a,b)=>pName(a.pid).localeCompare(pName(b.pid),'tr')||a.start.localeCompare(b.start));
-  const t='Ad soyad\tBaşlangıç\tBitiş\tTür\n'+L.map(l=>`${pName(l.pid)}\t${l.start}\t${l.end}\t${l.type==='rapor'?'Rapor':'İzin'}`).join('\n');
-  try{await navigator.clipboard.writeText(t);$('copymsg').textContent=`${L.length} kayıt kopyalandı. Nöbet çizelgesinde bu tarihleri mazeret olarak işaretleyin.`}catch(e){$('copymsg').textContent='Kopyalanamadı; tarayıcı izin vermedi.'}};
+
 document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const v=b.dataset.sub;sub=v==='bas'?(basOK()?lastB:'bas'):v;renderSub()});
 $('bform').addEventListener('submit',e=>{e.preventDefault();const ok=$('bpw').value.trim()==='44';$('bpw').value='';
   if(ok){sessionStorage.setItem('basOK','1');$('bmsg').textContent='';logEv('Başeczacı girişi yaptı','');sub=lastB;renderSub()}else{$('bmsg').textContent='Şifre yanlış.';logEv('Başeczacı şifresi yanlış girildi','')}});
@@ -834,6 +831,24 @@ $('saveset').onclick=async()=>{
   n.holidays=$('hol').value.split(/\s+/).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
   const r=await put('config/main',n);$('setmsg').textContent=r===true?'Kaydedildi.':errMsg(r);if(r===true)logEv('Kuralları kaydetti',`Order en fazla eksik ${n.orderMax}, tekniker en fazla ${n.pMax}, ${n.holidays.length} resmî tatil`)};
 
+/* ---------- İzin giriş formu: tür, kişi seçici, iş günü ---------- */
+document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{$('at').value=b.dataset.at;document.querySelectorAll('[data-at]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});$('aform').classList.toggle('isr',b.dataset.at==='rapor');updAwd()});
+function renderPick(){const id=$('ap').value,p=byId[id];$('ppbtn').querySelector('.ppn').textContent=p?p.name:'Kişi seçin';$('ppbtn').querySelector('.ppu').textContent=p?(UNITS[p.unit]||''):'';$('ppbtn').classList.toggle('empty',!p);if(!$('pplist').hidden)renderPickList()}
+function renderPickList(){const q=$('ppq').value.toLocaleLowerCase('tr').trim(),cur=$('ap').value;
+  const L=SORTED.filter(p=>!q||p.name.toLocaleLowerCase('tr').includes(q)||(UNITS[p.unit]||'').toLocaleLowerCase('tr').includes(q));
+  $('ppitems').innerHTML=L.length?L.map(p=>`<button type="button" class="ppi${p.id===cur?' on':''}" role="option" aria-selected="${p.id===cur}" data-pid="${esc(p.id)}"><b>${esc(p.name)}</b><i>${esc(UNITS[p.unit]||'')}</i></button>`).join(''):'<p class="sub" style="margin:8px">Bulunamadı</p>'}
+const pickOpen=o=>{$('pplist').hidden=!o;$('ppbtn').setAttribute('aria-expanded',o);if(o){$('ppq').value='';renderPickList();setTimeout(()=>$('ppq').focus(),0);const c=$('ppitems').querySelector('.on');if(c)c.scrollIntoView({block:'nearest'})}};
+const pickSet=id=>{$('ap').value=id;renderPick();pickOpen(false);$('ppbtn').focus();updAwd()};
+$('ppbtn').onclick=()=>pickOpen($('pplist').hidden);
+$('ppq').addEventListener('input',renderPickList);
+$('ppq').addEventListener('keydown',e=>{if(e.key==='Escape'){pickOpen(false);$('ppbtn').focus()}if(e.key==='Enter'){e.preventDefault();const f=$('ppitems').querySelector('.ppi');if(f)pickSet(f.dataset.pid)}if(e.key==='ArrowDown'){e.preventDefault();const f=$('ppitems').querySelector('.ppi');if(f)f.focus()}});
+$('ppitems').addEventListener('click',e=>{const b=e.target.closest('.ppi');if(b)pickSet(b.dataset.pid)});
+$('ppitems').addEventListener('keydown',e=>{const b=e.target.closest('.ppi');if(!b)return;if(e.key==='ArrowDown'){e.preventDefault();(b.nextElementSibling||b).focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||$('ppq')).focus()}if(e.key==='Escape'){pickOpen(false);$('ppbtn').focus()}});
+document.addEventListener('click',e=>{if(!$('pplist').hidden&&!e.target.closest('#pp'))pickOpen(false)});
+function updAwd(){const a=$('as').value,b=$('ae').value,el=$('awd');if(!a||!b){el.textContent='—';el.className='wdchip';return}
+  if(b<a){el.textContent='Bitiş, başlangıçtan önce';el.className='wdchip bad';return}
+  const n=wdCount(a,b),c=dayDiff(a,b)+1;el.textContent=`${n} iş günü`;el.title=`${c} takvim günü, ${n} iş günü`;el.className='wdchip ok'}
+$('as').addEventListener('input',()=>{if($('ae').value<$('as').value)$('ae').value=$('as').value;updAwd()});$('ae').addEventListener('input',updAwd);
 /* ---------- Kayıt geçmişi (log) ---------- */
 let ME='';
 function devName(){const u=navigator.userAgent;const mob=/Mobi|Android|iPhone|iPad/i.test(u);const os=/iPhone|iPad/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'Mac':/Linux/.test(u)?'Linux':'';
@@ -861,7 +876,7 @@ function route(){const h=location.hash.slice(1);const ok=['takvim','sorgula','ay
   canEdit=isAdmin;$('noaccess').hidden=isAdmin;$('setall').hidden=!isAdmin;
   if(view==='takvim')renderCal();if(view==='ayarlar'&&canEdit&&isAdmin)renderSub()}
 addEventListener('hashchange',route);
-$('qs').value=$('qe').value=$('as').value=$('ae').value=todayS;
+$('qs').value=$('qe').value=$('as').value=$('ae').value=todayS;updAwd();
 indexRoster();refreshSelects();
 
 /* ---------- Firebase: veri ve yetki ---------- */
@@ -895,7 +910,7 @@ if(!window.firebase||!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey||/B
     $('gin').hidden=!!u;$('gout').hidden=!u;
     $('whoami').textContent=u?(isAdmin?'':em+' hesabı yetkili değil.'):'';
     route();
-    if(!isAdmin){C=mergeConfig(null);indexRoster();draft=null;nbDraft=null;NB={};LOG=[];['ltb','rtb','nbtb','ares','rbulk','ncal','logtb'].forEach(id=>{const el=$(id);if(el){if('value' in el&&el.tagName==='TEXTAREA')el.value='';else el.innerHTML=''}});refreshSelects();if(view==='takvim')renderCalPub();statusText();return}
+    if(!isAdmin){C=mergeConfig(null);indexRoster();draft=null;nbDraft=null;NB={};LOG=[];['ltb','rtb','nbtb','ares','rbulk','ncal','logtb','ppitems'].forEach(id=>{const el=$(id);if(el){if('value' in el&&el.tagName==='TEXTAREA')el.value='';else el.innerHTML=''}});refreshSelects();if(view==='takvim')renderCalPub();statusText();return}
     unsubs.push(db.collection('leaves').onSnapshot(snap=>{leaves=snap.docs.map(x=>Object.assign({},x.data(),{id:x.id})).filter(l=>l.pid&&l.start&&l.end);leavesLoaded=true;ver++;statusText();renderAll();scheduleAvail()},e=>setStatus('Kayıtlar okunamadı: yetki kurallarını kontrol edin')));
     unsubs.push(db.collection('nobet').onSnapshot(loadNobet,()=>{}));
     unsubs.push(db.doc('config/main').onSnapshot(snap=>{C=mergeConfig(snap.exists?snap.data():null);indexRoster();renderAll();if(view==='ayarlar'&&canEdit&&sub!=='yer')renderSub();scheduleAvail()},()=>{}));
@@ -1313,6 +1328,34 @@ nav.main a.tab{display:inline-flex;align-items:center;gap:7px}
 .ekC .shotwrap{margin:-2px 0 10px 32px}
 @media(max-width:700px){.ekgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){nav.main a.tab span{font-size:13px}.ekgrid{grid-template-columns:1fr}.ekC .shotwrap{margin-left:0}}
+
+.aform{align-items:flex-end}
+.fld{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
+.seg{display:inline-flex;border:1px solid #4b5c73;border-radius:8px;overflow:hidden;box-shadow:0 2px 0 #3a495e}
+.seg button{border:0;border-radius:0;box-shadow:none;min-height:40px;padding:0 16px;font-weight:700;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#dfe6ef,#aab9cc)}
+.seg button+button{border-left:1px solid #4b5c73}
+.seg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.seg button[data-at=izin].on{color:#fff;background:linear-gradient(#2272c2,#082f5c)}
+.seg button[data-at=rapor].on{color:#fff;background:linear-gradient(#d0393b,#8a1010)}
+.ppf{flex:1 1 250px;min-width:250px}
+.pp{position:relative}
+.ppbtn{width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;text-align:left;background:#cfd8e4;border:1px solid #4b5c73;border-radius:5px;box-shadow:inset 0 2px 3px rgba(0,0,0,.22)}
+.ppbtn:active{transform:none}
+.ppn{font-weight:800;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppbtn.empty .ppn{font-weight:500;color:var(--mut)}
+.ppu{margin-left:auto;font-style:italic;font-weight:500;color:#4a5866;opacity:.85;white-space:nowrap}
+.ppc{width:18px;height:18px;fill:none;stroke:#28343f;stroke-width:2;flex:none}
+.pplist{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.35);padding:6px}
+.pplist input{width:100%;margin-bottom:6px}
+#ppitems{max-height:300px;overflow:auto}
+.ppi{display:flex;width:100%;align-items:baseline;gap:10px;min-height:36px;padding:6px 10px;border:0;border-radius:6px;background:transparent;box-shadow:none;text-align:left}
+.ppi:hover,.ppi:focus{background:#a3b1c4;outline:none}.ppi.on{background:#8fb0d6}.ppi:active{transform:none}
+.ppi b{font-weight:800;color:var(--ink)}.ppi i{margin-left:auto;color:#4a5866;font-weight:500;white-space:nowrap;opacity:.85}
+.wdchip{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:6px;border:1px dashed #55657b;color:var(--mut);font-weight:700;white-space:nowrap}
+.wdchip.ok{border-style:solid;border-color:#3d7a4d;background:#a9d3b3;color:#11461f}.wdchip.bad{border-style:solid;border-color:#a35656;background:#e0a3a3;color:#5a0808}
+.notf input{width:100px;transition:width .2s}.notf input:focus,.notf input:not(:placeholder-shown){width:260px}
+.aform.isr .ppbtn{border-color:#8a1010}
+@media(max-width:600px){.ppf{flex-basis:100%}.notf input:focus,.notf input:not(:placeholder-shown){width:100%}.notf{flex:1 1 100%}}
 .mnav .mt{font-size:clamp(20px,3vw,26px)}
 .banner{background:#e3b98e;color:#3d1d00;border:1px solid #bd7236;border-radius:6px}
 @media(max-width:600px){body{font-size:15px}input,select,textarea{font-size:16px}header{padding:10px 12px 0}nav.main{margin:10px -12px 0;padding:8px 12px 0}nav.main a.tab{padding:8px 12px 7px}.hr{flex-wrap:wrap;justify-content:flex-end}main{padding:14px 12px}}
