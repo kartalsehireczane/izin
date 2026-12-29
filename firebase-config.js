@@ -15,3 +15,11 @@ window.ADMIN_EMAILS = [
   "akcilatabora@gmail.com",
   "mustafaokumus333@gmail.com"
 ];
+
+// Başeczacı girişine (Çalışma yerleri, Nöbet, Kurallar, Kayıt geçmişi) girebilecek Google hesapları.
+// Liste BOŞ bırakılırsa şifre (44) sorulur. Hesap yazılırsa şifre sorulmaz; sadece bu hesaplar girebilir,
+// diğer admin hesaplarında "Başeczacı girişi" sekmesi hiç görünmez.
+// Örnek: window.BAS_EMAILS = ["ataboraakcil@gmail.com"];
+window.BAS_EMAILS = [ "ataboraakcil@gmail.com",
+  "akcilatabora@gmail.com",
+];
