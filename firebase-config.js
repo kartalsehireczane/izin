@@ -13,6 +13,7 @@ window.FIREBASE_CONFIG = {
 window.ADMIN_EMAILS = [
   "ataboraakcil@gmail.com",
   "akcilatabora@gmail.com",
+"docemmettbrown99@gmail.com",
   "mustafaokumus333@gmail.com"
 ];
 

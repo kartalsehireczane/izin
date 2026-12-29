@@ -290,12 +290,12 @@ td input,td select{min-height:36px;padding:4px 8px}
   <div id="noaccess" class="box"><p style="margin:0 0 10px">Bu bölüme sadece yetkilendirilmiş Google hesapları girebilir.</p><p id="whoami" class="sub" style="margin:0 0 10px"></p><div class="row" style="margin:0"><button class="pri" type="button" id="gin">Google ile giriş yap</button><button type="button" id="gout" hidden>Çıkış yap</button></div></div>
   <div id="setall" hidden>
   <div class="subnav top"><button data-sub="ntak" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="9" cy="15" r="1.3"/><path d="M13 15h4"/></svg><span>İsimli takvim</span></button><button data-sub="kayit" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>İzin / rapor gir</span></button><button data-sub="bas" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5V16"/></svg><span>Başeczacı girişi</span></button><button type="button" id="gout2" class="outb"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Çıkış yap</span></button></div>
-  <div id="bnav" class="subnav inner" hidden><button data-sub="yer" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg><span>Çalışma yerleri</span></button><button data-sub="nobet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Nöbet</span></button><button data-sub="kural" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Kurallar</span></button><button data-sub="log" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Kayıt geçmişi</span></button><button type="button" id="block" class="lockb"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Kilitle</span></button></div>
+  <div id="bnav" class="subnav inner" hidden><button data-sub="yer" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg><span>Çalışma yerleri</span></button><button data-sub="kural" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Kurallar</span></button><button data-sub="log" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Kayıt geçmişi</span></button><button type="button" id="block" class="lockb"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Kilitle</span></button></div>
   <div id="s-bas" hidden><form id="bform" class="lockcard"><div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Başeczacı girişi</h3><div class="row" style="justify-content:center"><input id="bpw" type="password" inputmode="numeric" autocomplete="off" placeholder="Şifre" aria-label="Başeczacı şifresi" style="width:140px;text-align:center"><button class="pri" type="submit">Giriş</button></div><p id="bmsg" class="sub" role="status"></p></form></div>
 
   <div id="s-ntak" hidden>
     <div class="nhead"><button type="button" id="nprev" aria-label="Önceki ay">‹</button><h3 id="nmt"></h3><button type="button" id="nnext" aria-label="Sonraki ay">›</button><button type="button" id="ntoday">Bu ay</button></div>
-    <p class="sub" style="margin:0 0 10px">Sadece size görünür. Solda izinli/raporlu eczacılar, sağda izinli/raporlu teknikerler; altta nöbet ertesi olanlar.</p>
+    <p class="sub" style="margin:0 0 10px">Sadece size görünür. Solda izinli/raporlu eczacılar, sağda izinli/raporlu teknikerler.</p>
     <div id="ncal" class="ncal"></div>
   </div>
   <div id="s-kayit">
@@ -321,12 +321,6 @@ td input,td select{min-height:36px;padding:4px 8px}
     <div class="row"><button class="pri" id="rsave">Çalışma yerlerini kaydet</button><button id="rundo" type="button">Değişiklikleri geri al</button><span id="rmsg" class="sub"></span></div>
   </div>
 
-  <div id="s-nobet" hidden>
-    <p class="sub">Her gün için o gün 24 saat nöbet tutan eczacıyı ve teknikeri seçin. Nöbetçi <b>ertesi gün</b> yok sayılır: Order ve birim hesaplarında düşülür, Order'a destek olarak seçilmez. Aylık, haftalık ya da bir gün önceden girebilirsiniz.</p>
-    <div class="row"><button type="button" id="nbprev" aria-label="Önceki ay">◀</button><b id="nbmt" style="font-size:20px;min-width:150px;text-align:center"></b><button type="button" id="nbnext" aria-label="Sonraki ay">▶</button></div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>Gün</th><th>Eczacı (24 saat)</th><th>Tekniker (24 saat)</th><th>Ertesi gün yok</th></tr></thead><tbody id="nbtb"></tbody></table></div>
-    <div class="row"><button class="pri" type="button" id="nbsave">Nöbetleri kaydet</button><span id="nbmsg" class="sub"></span></div>
-  </div>
 
   <div id="s-kural" hidden>
     <div class="set">
@@ -401,8 +395,6 @@ function mergeConfig(v){
 function isWork(s){const w=pd(s).getDay();return w>=1&&w<=5&&!C.holidays.includes(s)}
 const isWE=s=>{const w=pd(s).getDay();return w===0||w===6};
 const wdCount=(a,b)=>{let n=0;for(let s=a;s<=b;s=addD(s,1))if(!isWE(s))n++;return n};
-let NB={};
-function postCall(s){const d=NB[addD(s,-1)],o=new Set();if(d){if(d.E24)o.add(d.E24);if(d.T24)o.add(d.T24)}return o}
 function offOn(list,s){const o=new Set();for(const l of list)if(l.start<=s&&s<=l.end)o.add(l.pid);return o}
 function tpnPeriods(list){
   const tp=new Set(R.filter(p=>p.unit==='TPN').map(p=>p.id));
@@ -412,8 +404,8 @@ function tpnPeriods(list){
 }
 function evalDay(s,list,cnt,per){
   cnt=cnt||{};per=per||tpnPeriods(list);
-  const off=offOn(list,s),pc=postCall(s),offAll=new Set([...off,...pc]);const offP=R.filter(p=>off.has(p.id)).sort(byDn);
-  const r={s,work:isWork(s),eOff:offP.filter(isE),tOff:offP.filter(p=>!isE(p)),pcOff:R.filter(p=>pc.has(p.id)&&!off.has(p.id)),hard:[],warn:[],info:[],sup:[],present:null,need:0};
+  const off=offOn(list,s),offAll=off;const offP=R.filter(p=>off.has(p.id)).sort(byDn);
+  const r={s,work:isWork(s),eOff:offP.filter(isE),tOff:offP.filter(p=>!isE(p)),hard:[],warn:[],info:[],sup:[],present:null,need:0};
   if(!isWE(s)&&r.tOff.length>C.pMax)r.hard.push(`Tekniker izin sınırı dolu: aynı gün ${r.tOff.length} kişi izinli`);
   const bk=C.tpnBackup,tpOff=R.some(p=>p.unit==='TPN'&&off.has(p.id));
   if(!isWE(s)&&bk&&off.has(bk)&&tpOff)r.warn.push(`TPN eczacısı ve yedeği aynı gün izinli, TPN boş kalıyor`);
@@ -462,7 +454,7 @@ function checkReq(pid,a,b,list){
 }
 function checkUnit(u,a,b){
   const inU=p=>u==='ORDER'?(p.unit==='ORDER'||p.unit==='ORDER25'):p.unit===u;
-  const busy=p=>{if(leaves.some(l=>l.pid===p.id&&l.start<=b&&a<=l.end))return true;for(let s=a;s<=b;s=addD(s,1))if(postCall(s).has(p.id))return true;return false};
+  const busy=p=>leaves.some(l=>l.pid===p.id&&l.start<=b&&a<=l.end);
   const ms=R.filter(inU);if(!ms.length)return{ok:true,hard:0,warn:0,days:[],already:[],extra:[]};
   const pick=ms.filter(p=>!busy(p)&&p.id!==C.tpnBackup).sort((x,y)=>(x.unit==='ORDER25')-(y.unit==='ORDER25'))[0]||ms.find(p=>!busy(p))||ms[0];
   const r=checkReq(pick.id,a,b);r.already=[];return r;
@@ -477,8 +469,8 @@ function availCode(u,s){
     const nh=y.hard.filter(m=>!x.hard.includes(m)),nw=y.warn.filter(m=>!x.warn.includes(m));return nh.length?cls(nh):nw.length?'W':'1'}
   const r=checkUnit(u,s,s);if(r.ok)return r.warn?'W':'1';const d=r.days.find(d=>d.h.length);return cls(d?d.h:[]);
 }
-function detOf(s){const o=offOn(leaves,s),rp=new Set(leaves.filter(l=>l.type==='rapor'&&l.start<=s&&s<=l.end).map(l=>l.pid)),pc=postCall(s),r={},T=[0,0];
-  for(const p of R){const st=o.has(p.id)?(rp.has(p.id)?1:0):pc.has(p.id)?2:-1;if(st<0)continue;const k=p.unit==='ORDER25'?'ORDER':p.unit==='SERUM'?'ALAN':p.unit;(r[k]=r[k]||[0,0,0])[st]++;if(!isE(p)&&st<2)T[st]++}
+function detOf(s){const o=offOn(leaves,s),rp=new Set(leaves.filter(l=>l.type==='rapor'&&l.start<=s&&s<=l.end).map(l=>l.pid)),r={},T=[0,0];
+  for(const p of R){const st=o.has(p.id)?(rp.has(p.id)?1:0):-1;if(st<0)continue;const k=p.unit==='ORDER25'?'ORDER':p.unit==='SERUM'?'ALAN':p.unit;(r[k]=r[k]||[0,0])[st]++;if(!isE(p))T[st]++}
   if(T[0]||T[1])r._T=T;return r}
 function violOf(s,r){r=r||evalDay(s,leaves);if(!r.hard.length)return[];const dt=detOf(s),out=[];
   for(const m of r.hard){
@@ -559,8 +551,7 @@ function renderCal(){if(!(isAdmin&&leavesLoaded))return renderCalPub();document.
     const s=mkey()+'-'+pad(d),r=Y.days[s];let tag='';
     const vv=violOf(s,r);if(vv.length)tag=`<span class="t bad" title="${esc(vv.join('; '))}">!</span>`;
     if(!r.hard.length&&r.warn.length)tag+=`<span class="t need" title="${esc(r.warn.join('; '))}"><span class="fu">Uyarı</span><span class="sh">⚠</span></span>`;
-    const ne=r.pcOff.length?`<span class="ne">Nöbet ertesi: ${r.pcOff.length}</span>`:'';
-    h+=dayCell(s,d,uc(r.eOff),uc(r.tOff),tag,vxHtml(vv)+ne);
+    h+=dayCell(s,d,uc(r.eOff),uc(r.tOff),tag,vxHtml(vv));
   }
   $('cal').innerHTML=h;$('agenda').innerHTML=AG.join('');
   if(!sel||sel.slice(0,7)!==mkey())sel=todayS.slice(0,7)===mkey()?todayS:mkey()+'-01';
@@ -577,7 +568,6 @@ function renderDetail(){
   h+='<div class="grid2">';
   h+=`<div><h4 class="dh e">İzinli eczacılar (${r.eOff.length})</h4>${li(uc(r.eOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div>`;
   h+=`<div><h4 class="dh t">İzinli teknikerler (${r.tOff.length})</h4>${li(uc(r.tOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}</div>`;
-  if(r.pcOff.length)h+=`<div><h4>Nöbet ertesi (${r.pcOff.length})</h4>${li(uc(r.pcOff).map(([u,n])=>`<li>${esc(UNITS[u])}: ${n} kişi</li>`))}<p class="sub">Önceki gün 24 saat nöbet tuttukları için bugün yok sayılır.</p></div>`;
   if(r.info.length)h+=`<div><h4>Not</h4>${r.info.map(x=>`<p class="sub">${esc(x)}</p>`).join('')}</div>`;
   if(!r.work)h+=`<div><h4>Mesai dışı gün</h4><p class="sub">Hafta sonu veya resmi tatil.</p></div>`;
   $('detail').innerHTML=h+'</div>';
@@ -585,7 +575,7 @@ function renderDetail(){
 
 /* ---------- Sorgu ---------- */
 /* Gün gün açıklama (kişinin kendisi sayılmaz) */
-function grp(a){if(!a)return'';const p=[];if(a[0])p.push(a[0]+' kişi izinli');if(a[1])p.push(a[1]+' kişi raporlu');if(a[2])p.push(a[2]+' kişi nöbet ertesi');return p.join(', ')}
+function grp(a){if(!a)return'';const p=[];if(a[0])p.push(a[0]+' kişi izinli');if(a[1])p.push(a[1]+' kişi raporlu');return p.join(', ')}
 function explainDay(u,d){const dt=d.det||{},un=UNITS[u]||u,c=d.code;
   if(c==='T'){const g=grp(dt._T);return g?`Teknikerlerde ${g}`:AVMSG.T}
   if(c==='U'){const g=grp(dt[u]);return g?`${un} biriminde ${g}`:AVMSG.U}
@@ -647,11 +637,11 @@ function renderNCal(){const el=$('ncal');if(!el)return;if(!(isAdmin&&leavesLoade
   for(let d=1;d<=D;d++){const s=pre+pad(d),wk=pd(s).getDay(),we=wk===0||wk===6,today=s===todayS?' today':'';
     if(we){h+=`<div class="nd we${today}"><span class="nn">${d}</span></div>`;continue}
     RP=new Set(leaves.filter(l=>l.type==='rapor'&&l.start<=s&&s<=l.end).map(l=>l.pid));const off=nm(offOn(leaves,s)),E=off.filter(id=>isE(byId[id])),T=off.filter(id=>!isE(byId[id]));
-    const pc=nm(postCall(s)).filter(id=>!off.includes(id)),hol=C.holidays.includes(s);
-    const empty=!E.length&&!T.length&&!pc.length&&!hol;
+    const hol=C.holidays.includes(s);
+    const empty=!E.length&&!T.length&&!hol;
     h+=`<div class="nd${hol?' hol':''}${today}${empty?' empty':''}"><div class="nh"><span class="nn">${d}</span><span class="nw">${['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][wk]}</span>${hol?'<span class="hl">Resmî tatil</span>':''}</div>`+
       (E.length||T.length?`<div class="nc2"><div>${E.length?`<span class="ch e">Eczacı ${E.length}</span><ul>${E.map(row).join('')}</ul>`:''}</div><div>${T.length?`<span class="ch t">Tekniker ${T.length}</span><ul>${T.map(row).join('')}</ul>`:''}</div></div>`:(hol?'':'<span class="sub nz">İzinli yok</span>'))+
-      (pc.length?`<div class="npc">Nöbet ertesi: ${pc.map(id=>esc(byId[id].name)).join(', ')}</div>`:'')+`</div>`}
+      `</div>`}
   el.innerHTML=h}
 function renderList(){
   const up=$('lf').value==='up';
@@ -677,31 +667,13 @@ function renderRules(){
   $('hol').value=C.holidays.join('\n');
 }
 let sub='kayit';
-let nbCur=null,nbDraft=null;
-function renderNobet(){
-  if(!nbCur){const t=new Date();nbCur=new Date(t.getFullYear(),t.getMonth(),1)}
-  const y=nbCur.getFullYear(),m=nbCur.getMonth(),mk=y+'-'+pad(m+1),D=new Date(y,m+1,0).getDate();$('nbmt').textContent=MON[m]+' '+y;
-  if(!nbDraft||nbDraft.mk!==mk){nbDraft={mk,days:{}};for(let d=1;d<=D;d++){const s=mk+'-'+pad(d);if(NB[s])nbDraft.days[s]=Object.assign({},NB[s])}}
-  const eo=SORTED.filter(isE),to=SORTED.filter(p=>!isE(p));
-  const sel=(s,k,L)=>{const v=(nbDraft.days[s]||{})[k]||'';return`<select data-nbs="${s}" data-nbk="${k}"><option value="">—</option>${L.map(p=>`<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`};
-  let h='';for(let d=1;d<=D;d++){const s=mk+'-'+pad(d),w=pd(s).getDay(),x=nbDraft.days[s]||{},nx=[x.E24,x.T24].filter(Boolean).map(id=>pName(id)).join(', ');
-    h+=`<tr${w===0||w===6?' style="background:var(--soft)"':''}><td>${fds(s)}</td><td>${WD[w]}</td><td>${sel(s,'E24',eo)}</td><td>${sel(s,'T24',to)}</td><td class="sub">${nx?fds(addD(s,1))+': '+esc(nx):''}</td></tr>`}
-  $('nbtb').innerHTML=h;
-}
-$('nbtb').addEventListener('change',e=>{const t=e.target;if(!t.dataset.nbs)return;const d=nbDraft.days[t.dataset.nbs]=nbDraft.days[t.dataset.nbs]||{};if(t.value)d[t.dataset.nbk]=t.value;else delete d[t.dataset.nbk];if(!d.E24&&!d.T24)delete nbDraft.days[t.dataset.nbs];$('nbmsg').textContent='Kaydedilmemiş değişiklik var.';renderNobet()});
-$('nbprev').onclick=()=>{nbCur=new Date(nbCur.getFullYear(),nbCur.getMonth()-1,1);nbDraft=null;$('nbmsg').textContent='';renderNobet()};
-$('nbnext').onclick=()=>{nbCur=new Date(nbCur.getFullYear(),nbCur.getMonth()+1,1);nbDraft=null;$('nbmsg').textContent='';renderNobet()};
-$('nbsave').onclick=async()=>{const mk=nbDraft.mk,doc={month:mk,days:nbDraft.days,updatedAt:new Date().toISOString()};
-  if(!db){for(const k of Object.keys(NB))if(k.startsWith(mk))delete NB[k];Object.assign(NB,JSON.parse(JSON.stringify(nbDraft.days)));ver++;renderAll();$('nbmsg').textContent='Kaydedildi (deneme: sadece bu sayfada).';return}
-  const r=await put('nobet/'+mk,doc);$('nbmsg').textContent=r===true?'Kaydedildi.':errMsg(r);if(r===true){const [yy,mm]=mk.split('-');logEv('Nöbetleri kaydetti',`${MON[+mm-1]} ${yy}, ${Object.keys(doc.days||{}).length} gün`)}};
-function loadNobet(snap){NB={};for(const d of snap.docs){const v=d.data()||{};for(const k in (v.days||{}))NB[k]=v.days[k]}ver++;renderAll();if(typeof scheduleAvail==='function')scheduleAvail();if(view==='ayarlar'&&sub==='nobet'&&!$('nbmsg').textContent.startsWith('Kaydedilmemiş')){nbDraft=null;renderNobet()}}
-const BSUBS=['yer','nobet','kural','log'];let lastB='yer';const BAS=(window.BAS_EMAILS||[]).map(e=>String(e).trim().toLowerCase()).filter(Boolean);
+const BSUBS=['yer','kural','log'];let lastB='yer';const BAS=(window.BAS_EMAILS||[]).map(e=>String(e).trim().toLowerCase()).filter(Boolean);
 const basOK=()=>BAS.length?BAS.includes(ME):sessionStorage.getItem('basOK')==='1';
 function updBasBtn(){const b=document.querySelector('[data-sub=bas]');if(b)b.hidden=!!(BAS.length&&!BAS.includes(ME));$('block').hidden=!!BAS.length}
 function renderSub(){updBasBtn();if(sub==='bas'&&BAS.length&&!basOK())sub='kayit';if(BSUBS.includes(sub)&&!basOK())sub=BAS.length?'kayit':'bas';if(BSUBS.includes(sub))lastB=sub;
-  for(const s of ['ntak','kayit','bas','yer','nobet','kural','log'])$('s-'+s).hidden=s!==sub;$('bnav').hidden=!BSUBS.includes(sub);
+  for(const s of ['ntak','kayit','bas','yer','kural','log'])$('s-'+s).hidden=s!==sub;$('bnav').hidden=!BSUBS.includes(sub);
   document.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===sub||(b.dataset.sub==='bas'&&BSUBS.includes(sub))));
-  if(sub==='kayit')renderList();if(sub==='yer')renderRoster();if(sub==='kural')renderRules();if(sub==='nobet')renderNobet();if(sub==='ntak')renderNCal();if(sub==='log')loadLog();if(sub==='bas')setTimeout(()=>$('bpw').focus(),0)}
+  if(sub==='kayit')renderList();if(sub==='yer')renderRoster();if(sub==='kural')renderRules();if(sub==='ntak')renderNCal();if(sub==='log')loadLog();if(sub==='bas')setTimeout(()=>$('bpw').focus(),0)}
 
 const TITLES={E:'Eczacı',T:'Tekniker',S:'Tıbbi Sekreter',H:'Hizmetli'};
 function fillQUnits(){const t=$('qt').value,v=$('qp').value,L=(t==='T'||t==='H'?['ALAN','ALAN-KEMO','SERUM']:t==='S'?['ALAN','ALAN-KEMO','SERUM','SEKRETER']:['ORDER','DEPO','HA','FATURA','IHALE','TPN','KEMO']);$('qp').innerHTML=L.map(u=>`<option value="${u}">${esc(UNITS[u])}</option>`).join('');if(L.includes(v))$('qp').value=v}
@@ -904,7 +876,7 @@ if(!window.firebase||!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey||/B
   $('cno').onclick=()=>{$('cmodal').hidden=true};$('cyes').onclick=async()=>{$('cyes').disabled=true;await logEv('Çıkış yaptı','');sessionStorage.removeItem('basOK');sessionStorage.removeItem('lg_'+ME);$('cmodal').hidden=true;$('cyes').disabled=false;await auth.signOut()};
   $('gin').onclick=signIn;$('gout').onclick=signOut;$('gout2').onclick=signOut;
   auth.onAuthStateChanged(u=>{
-    clearTimeout(avTimer);unsubs.forEach(f=>f());unsubs=[];leaves=[];NB={};leavesLoaded=false;ver++;
+    clearTimeout(avTimer);unsubs.forEach(f=>f());unsubs=[];leaves=[];leavesLoaded=false;ver++;
     const em=u&&u.email?u.email.toLowerCase():'';
     isAdmin=!!(u&&u.emailVerified!==false&&ADMINS.includes(em));ME=isAdmin?em:'';if(!isAdmin)sessionStorage.removeItem('basOK');
     if(isAdmin){LAST_ADMIN=new Date().toISOString();db.doc('public/avail').set({lastAdmin:LAST_ADMIN},{merge:true}).catch(()=>{})}
@@ -912,9 +884,8 @@ if(!window.firebase||!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey||/B
     $('gin').hidden=!!u;$('gout').hidden=!u;
     $('whoami').textContent=u?(isAdmin?'':em+' hesabı yetkili değil.'):'';
     route();
-    if(!isAdmin){C=mergeConfig(null);indexRoster();draft=null;nbDraft=null;NB={};LOG=[];['ltb','rtb','nbtb','ares','rbulk','ncal','logtb','ppitems'].forEach(id=>{const el=$(id);if(el){if('value' in el&&el.tagName==='TEXTAREA')el.value='';else el.innerHTML=''}});refreshSelects();if(view==='takvim')renderCalPub();statusText();return}
+    if(!isAdmin){C=mergeConfig(null);indexRoster();draft=null;LOG=[];['ltb','rtb','ares','rbulk','ncal','logtb','ppitems'].forEach(id=>{const el=$(id);if(el){if('value' in el&&el.tagName==='TEXTAREA')el.value='';else el.innerHTML=''}});refreshSelects();if(view==='takvim')renderCalPub();statusText();return}
     unsubs.push(db.collection('leaves').onSnapshot(snap=>{leaves=snap.docs.map(x=>Object.assign({},x.data(),{id:x.id})).filter(l=>l.pid&&l.start&&l.end);leavesLoaded=true;ver++;statusText();renderAll();scheduleAvail()},e=>setStatus('Kayıtlar okunamadı: yetki kurallarını kontrol edin')));
-    unsubs.push(db.collection('nobet').onSnapshot(loadNobet,()=>{}));
     unsubs.push(db.doc('config/main').onSnapshot(snap=>{C=mergeConfig(snap.exists?snap.data():null);indexRoster();renderAll();if(view==='ayarlar'&&canEdit&&sub!=='yer')renderSub();scheduleAvail()},()=>{}));
   });
 }
@@ -1210,7 +1181,7 @@ document.querySelectorAll('.elogo').forEach(l=>{const ep=l.querySelector('path:l
 </script>
 
 <style id="tema">
-/* ---- Tema: Nöbet Programı ile aynı (çelik mavi / lacivert) ---- */
+/* ---- Tema (çelik mavi / lacivert) ---- */
 :root,:root[data-theme]{color-scheme:light;--bg:#8d9bb0;--card:#bac6d6;--ink:#070d14;--mut:#28343f;--line:#55657b;--pri:#082f5c;--pri-ink:#fff;--pri-soft:#8fb0d6;--red:#8a1010;--soft:#a3b1c4;--amb:#e3b98e;--amb-i:#5a2a00;--bad:#d98686;--ok:#8cc29a;--ok-i:#1b5a27;--tek:#0d478a;--sh:0 4px 10px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
 h1,h2,h3{letter-spacing:.1px}
