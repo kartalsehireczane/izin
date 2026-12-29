@@ -695,8 +695,10 @@ $('nbsave').onclick=async()=>{const mk=nbDraft.mk,doc={month:mk,days:nbDraft.day
   if(!db){for(const k of Object.keys(NB))if(k.startsWith(mk))delete NB[k];Object.assign(NB,JSON.parse(JSON.stringify(nbDraft.days)));ver++;renderAll();$('nbmsg').textContent='Kaydedildi (deneme: sadece bu sayfada).';return}
   const r=await put('nobet/'+mk,doc);$('nbmsg').textContent=r===true?'Kaydedildi.':errMsg(r);if(r===true){const [yy,mm]=mk.split('-');logEv('Nöbetleri kaydetti',`${MON[+mm-1]} ${yy}, ${Object.keys(doc.days||{}).length} gün`)}};
 function loadNobet(snap){NB={};for(const d of snap.docs){const v=d.data()||{};for(const k in (v.days||{}))NB[k]=v.days[k]}ver++;renderAll();if(typeof scheduleAvail==='function')scheduleAvail();if(view==='ayarlar'&&sub==='nobet'&&!$('nbmsg').textContent.startsWith('Kaydedilmemiş')){nbDraft=null;renderNobet()}}
-const BSUBS=['yer','nobet','kural','log'];let lastB='yer';const basOK=()=>sessionStorage.getItem('basOK')==='1';
-function renderSub(){if(BSUBS.includes(sub)&&!basOK())sub='bas';if(BSUBS.includes(sub))lastB=sub;
+const BSUBS=['yer','nobet','kural','log'];let lastB='yer';const BAS=(window.BAS_EMAILS||[]).map(e=>String(e).trim().toLowerCase()).filter(Boolean);
+const basOK=()=>BAS.length?BAS.includes(ME):sessionStorage.getItem('basOK')==='1';
+function updBasBtn(){const b=document.querySelector('[data-sub=bas]');if(b)b.hidden=!!(BAS.length&&!BAS.includes(ME));$('block').hidden=!!BAS.length}
+function renderSub(){updBasBtn();if(sub==='bas'&&BAS.length&&!basOK())sub='kayit';if(BSUBS.includes(sub)&&!basOK())sub=BAS.length?'kayit':'bas';if(BSUBS.includes(sub))lastB=sub;
   for(const s of ['ntak','kayit','bas','yer','nobet','kural','log'])$('s-'+s).hidden=s!==sub;$('bnav').hidden=!BSUBS.includes(sub);
   document.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===sub||(b.dataset.sub==='bas'&&BSUBS.includes(sub))));
   if(sub==='kayit')renderList();if(sub==='yer')renderRoster();if(sub==='kural')renderRules();if(sub==='nobet')renderNobet();if(sub==='ntak')renderNCal();if(sub==='log')loadLog();if(sub==='bas')setTimeout(()=>$('bpw').focus(),0)}
@@ -802,7 +804,7 @@ $('ltb').addEventListener('click',async e=>{
 });
 $('lf').onchange=renderList;
 
-document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const v=b.dataset.sub;sub=v==='bas'?(basOK()?lastB:'bas'):v;renderSub()});
+document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const v=b.dataset.sub;if(v==='bas'&&BAS.length&&basOK()&&sessionStorage.getItem('basLog_'+ME)!=='1'){sessionStorage.setItem('basLog_'+ME,'1');logEv('Başeczacı bölümünü açtı','Yetkili hesap')}sub=v==='bas'?(basOK()?lastB:'bas'):v;renderSub()});
 $('bform').addEventListener('submit',e=>{e.preventDefault();const ok=$('bpw').value.trim()==='44';$('bpw').value='';
   if(ok){sessionStorage.setItem('basOK','1');$('bmsg').textContent='';logEv('Başeczacı girişi yaptı','');sub=lastB;renderSub()}else{$('bmsg').textContent='Şifre yanlış.';logEv('Başeczacı şifresi yanlış girildi','')}});
 $('block').onclick=()=>{sessionStorage.removeItem('basOK');sub='kayit';renderSub()};
@@ -1341,7 +1343,7 @@ nav.main a.tab{display:inline-flex;align-items:center;gap:7px}
 .pp{position:relative}
 .ppbtn{width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;text-align:left;background:#cfd8e4;border:1px solid #4b5c73;border-radius:5px;box-shadow:inset 0 2px 3px rgba(0,0,0,.22)}
 .ppbtn:active{transform:none}
-.ppn{font-weight:800;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppn{font-weight:600;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ppbtn.empty .ppn{font-weight:500;color:var(--mut)}
 .ppu{margin-left:auto;font-style:italic;font-weight:500;color:#4a5866;opacity:.85;white-space:nowrap}
 .ppc{width:18px;height:18px;fill:none;stroke:#28343f;stroke-width:2;flex:none}
@@ -1350,7 +1352,7 @@ nav.main a.tab{display:inline-flex;align-items:center;gap:7px}
 #ppitems{max-height:300px;overflow:auto}
 .ppi{display:flex;width:100%;align-items:baseline;gap:10px;min-height:36px;padding:6px 10px;border:0;border-radius:6px;background:transparent;box-shadow:none;text-align:left}
 .ppi:hover,.ppi:focus{background:#a3b1c4;outline:none}.ppi.on{background:#8fb0d6}.ppi:active{transform:none}
-.ppi b{font-weight:800;color:var(--ink)}.ppi i{margin-left:auto;color:#4a5866;font-weight:500;white-space:nowrap;opacity:.85}
+.ppi b{font-weight:600;color:var(--ink)}.ppi i{margin-left:auto;color:#4a5866;font-weight:500;white-space:nowrap;opacity:.85}
 .wdchip{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:6px;border:1px dashed #55657b;color:var(--mut);font-weight:700;white-space:nowrap}
 .wdchip.ok{border-style:solid;border-color:#3d7a4d;background:#a9d3b3;color:#11461f}.wdchip.bad{border-style:solid;border-color:#a35656;background:#e0a3a3;color:#5a0808}
 .notf input{width:100px;transition:width .2s}.notf input:focus,.notf input:not(:placeholder-shown){width:260px}
